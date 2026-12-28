@@ -19,6 +19,7 @@ Main cities, getaways and popular spots are in `src/places.js`; other towns come
 - Stored per report: charger, answer, reason, whether they checked in, time and a random device ID. Answers given without signal are sent later.
 - Chargers within 500 m of the route are placed left or right of it. Left is the driver's side in India; ones across the road count as 3 km longer and are picked only if there is no similar stop.
 - "Use this station" in a charger's details makes it a stop (`use=` in the address). It is kept whatever the filters say, as long as the car can reach it. If it is out of range, the driver can raise the battery there, and the button works once the range covers it (`batteryFor` in `src/planner.js`).
+- "Chargers nearby" (`view=nearby`) lists the closest chargers by straight-line distance. It shows CCS2 of 15 kW or more, or unknown power, unless "All, with slow ones" (`all=1`) or the plug filter is used.
 - One checked-in problem makes the planner prefer other stops. Two since the last checked-in success remove the charger for a week. "Busy" and "blocked" show for 3 hours and don't count as broken.
 - Prompts only appear when the app is open. A web app can't notice an arrival in the background.
 - Limits: 10 reports a minute per connection, 20 a day per device. There are no accounts, so a determined person could still fake reports.

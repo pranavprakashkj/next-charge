@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { km, labelSpots, viewRadius } from './geo.js'
 import { batteryFor, planTrip } from './planner.js'
 import data from '../public/chargers.json'
-import { matches, networks, unpack } from './chargers.js'
+import { closest, matches, networks, unpack } from './chargers.js'
 import { fromEci, fromOcm, merge } from '../scripts/merge.mjs'
 import { fresh } from './reports.js'
 import { around, isNear, pending, visit } from './visits.js'
@@ -539,4 +539,19 @@ describe('Geoapify', () => {
     const p = { name: 'Abbey Falls', result_type: 'amenity', category: 'natural.water', country_code: 'in', lat: 12.45678, lon: 75.71, city: 'Madikeri', state: 'Karnataka' }
     expect(toPlaces({ results: [p, p, { ...p, country_code: 'np' }, { ...p, name: 'Karnataka', result_type: 'state' }] })).toEqual([{ name: 'Abbey Falls', kind: 'Water', lat: 12.4568, lon: 75.71, near: 'Madikeri', state: 'Karnataka' }])
   })
+})
+
+it('lists the closest chargers first', () => {
+  const list = [{ id: 'b', lat: 12.1, lon: 77 }, { id: 'a', lat: 12.01, lon: 77 }, { id: 'c', lat: 13, lon: 77 }], got = closest(list, { lat: 12, lon: 77 })
+  expect(got.map(c => c.id)).toEqual(['a', 'b', 'c']); expect(got[0].away).toBeCloseTo(1.11, 1); expect(list[0].away).toBeUndefined()
+})
+it('leaves chargers too slow to be fast out of the fast list, but keeps unknown power', () => {
+  const f = { kw: 0, nets: [], extras: [], plugs: ['c'], quick: true }, c = p => ({ network: '', power: p })
+  expect([c({ c: 3 }), c({ c: null }), c({ c: 25 }), c({ 2: 22 })].map(x => matches(x, f))).toEqual([false, true, true, false])
+  expect(matches(c({ c: 3 }), { ...f, quick: false })).toBe(true)
+})
+it('keeps the nearby list in the address', () => {
+  const base = { from: { name: 'X', lat: 12, lon: 77 }, filters: { kw: 0, nets: [], extras: [], plugs: [] }, car: CAR }, un = () => undefined, a = write({ ...base, near: true, all: true }, un)
+  expect(a).toContain('view=nearby&all=1'); expect(read(a.slice(1), un)).toMatchObject({ near: true, all: true })
+  expect(write({ ...base, near: false, all: true }, un)).not.toMatch(/view|all/); expect(read('?from=X@12,77', un).near).toBe(false)
 })

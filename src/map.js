@@ -89,6 +89,21 @@ export function createMap(el, chargers, onPick, at, filters, onSpot) {
         return new maplibre.Marker({ element: b, anchor: spots[i].anchor, offset: { bottom: [0, -8], top: [0, 8], left: [8, 0], right: [-8, 0] }[spots[i].anchor] }).setLngLat([spots[i].lon, spots[i].lat]).addTo(map)
       })
     },
+    // Numbers the chargers in a list, and shows them with the place they are close to.
+    async mark(list, onStop) {
+      await ready
+      clear()
+      if (onTrip || !list.length) return
+      // The closest goes on last, so it is on top.
+      pins = list.map((c, i) => [c, i]).reverse().map(([c, i]) => {
+        const b = document.createElement('button')
+        b.className = 'pin small'; b.textContent = i + 1; b.setAttribute('aria-label', `${i + 1}: ${c.name}`)
+        b.onclick = e => { e.stopPropagation(); onStop(c.id) }
+        return new maplibre.Marker({ element: b }).setLngLat([c.lon, c.lat]).addTo(map)
+      })
+      const box = list.reduce((b, c) => b.extend([c.lon, c.lat]), new maplibre.LngLatBounds([at.lon, at.lat], [at.lon, at.lat]))
+      map.fitBounds(box, { padding: { top: 76, right: 60, bottom: el.clientHeight > 400 ? 110 : 96, left: 40 }, maxZoom: 15, duration: still() ? 0 : 700 })
+    },
     // stay: leave the view alone when a trip is cleared.
     // others: [{ i, coords }] are the routes not chosen, drawn in grey. Tapping one calls pick(i).
     async show(coords, stops, onStop, others = [], pick = () => {}, stay = false) {

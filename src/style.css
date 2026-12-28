@@ -313,10 +313,27 @@ dialog .primary { margin: 18px 0 }
   .stone .num { margin-top: 7px; font-size: 1.8rem }
   .stone .unit { margin-top: 2px; font-size: .82rem }
 }
+.trip { display: grid; gap: 16px }
+/* The tab above already says it, so the closest chargers can start higher up. Screen readers still get the heading. */
+.near #title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.near .tabs { margin-bottom: 8px }
+.near #form { margin: 8px 0 16px }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; padding: 4px; background: var(--ground); border: 1px solid var(--line); border-radius: 10px }
+.tabs button { min-height: 44px; padding: 8px 6px 5px; border: 0; border-radius: 7px; background: none; color: var(--ink); font-weight: 600; line-height: 1.15 }
+.tabs button:hover { background: var(--tint) }
+.tabs [aria-pressed=true] { background: var(--green); color: #fff }
+.fast [aria-pressed=true] { background: var(--tint); color: var(--ink); box-shadow: inset 0 0 0 2px var(--green) }
+.nearest li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line) }
+.nearest h3 .link { color: inherit; padding: 6px 0 4px; margin-top: -6px; font-weight: 700 }
+.nearest .n { display: grid; place-items: center; width: 32px; height: 32px; padding-top: 3px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mark); font-weight: 800; line-height: 1 }
+.nearest .go { display: inline-block; padding: 8px 0 4px; font-weight: 600 }
+.pin.small { width: 28px; height: 28px; border-width: 2px; font-size: .84rem }
+.here .primary { max-width: 460px; margin-bottom: 10px }
 @media (max-width: 800px) {
   .plan { display: flex; flex-direction: column; height: auto }
   .panel { overflow: visible; padding: 16px; border: 0 }
   .mapwrap { order: -1; height: 50dvh; min-height: 320px }
+  .near .mapwrap { height: 42dvh; min-height: 300px }
   #filterBox { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 18px 18px 0 0 }
   #filterBox .acts { padding-bottom: calc(14px + env(safe-area-inset-bottom)) }
   .legend { font-size: .74rem; padding: 6px 10px 4px }

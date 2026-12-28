@@ -1,6 +1,6 @@
 import '@fontsource-variable/overpass'
 import './style.css'
-import { loadChargers, matches, networkOf, networks } from './chargers.js'
+import { closest, loadChargers, matches, networkOf, networks } from './chargers.js'
 import { CITIES, GETAWAYS, SPOTS, codeOf, find, loadSights, loadTowns, nearest } from './places.js'
 import { km } from './geo.js'
 import { locate } from './locate.js'
@@ -56,13 +56,16 @@ const car = { ...CAR }
 // trip is the chosen route. choices holds every route found for this journey, trip included.
 let trip = null, choices = [], map = null, request = 0
 // While a trip is planned or loading, the map leaves out chargers that couldn't be a stop because of their plug.
-let forStops = false, nearText = () => {}
-const shown = () => (forStops ? tripFilters(filters) : filters)
+let forStops = false, nearText = () => {}, setView = () => {}
+// Close by, a car driver mostly wants fast chargers. Slow ones show when asked for, or when the plug filter is used.
+const nearFilters = () => (here.all || filters.plugs.length ? filters : { ...filters, plugs: ['c'], quick: true })
+const redraw = () => { if (trip) render(); else if (here.near) nearText() }
+const shown = () => (here.near ? nearFilters() : forStops ? tripFilters(filters) : filters)
 function showFor(stops) { forStops = stops; map?.filter(shown(), false); nearText() }
 
 /* ---------- The address ---------- */
 // What the address describes. route is set only when the driver picks one, otherwise the quickest is used.
-const here = { from: null, to: null, route: '', use: [], station: '' }
+const here = { from: null, to: null, near: false, all: false, route: '', use: [], station: '' }
 const known = name => PLACES.find(p => p.name === name)
 const address = () => write({ ...here, filters, car }, known)
 // step: true for a new screen, so the back button returns to the one before it.
@@ -83,14 +86,15 @@ let dest = null
 function cityScreen(said = '', going = null) {
   map = null; trip = null; forStops = false; nearText = () => {}; request++; dest = going
   app.innerHTML = `<main class="cities">
-    <header><p class="brand">Next Charge</p><h1>Where does your trip start?</h1>
+    <header><p class="brand">Next Charge</p><h1>Where are you starting from?</h1>
     <p>Find EV fast chargers near you, or plan an electric car trip across India with charging stops worked out for you.</p></header>
     <label class="search"><span>Select a location</span><input id="q" type="search" autocomplete="off" placeholder="Town, sight or address"></label>
-    <div class="here"><button id="here"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Use my current location</button><button class="link at">I’m at a charger</button><p id="hereSaid" role="status">${said}</p></div>
+    <div class="here"><button id="close" class="primary">Find chargers near me</button><button id="here"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Plan a trip from my location</button><button class="link at">I’m at a charger</button><p id="hereSaid" role="status">${said}</p></div>
     <div id="list" aria-live="polite"></div></main>`
   const q = app.querySelector('#q')
   q.oninput = () => cityList(q.value)
-  app.querySelector('#here').onclick = startHere
+  app.querySelector('#here').onclick = () => startHere(false)
+  app.querySelector('#close').onclick = () => startHere(true)
   app.querySelector('.at').onclick = checkin.find
   cityList('')
 }
@@ -98,7 +102,7 @@ const count = p => { if (!chargers.length) return ''; const n = nearby(p); retur
 const area = p => (p.kind !== undefined ? [p.kind, p.near && (p.kind ? `near ${p.near}` : p.near), p.state].filter(Boolean).join(', ').replace(', near', ' near') : p.district ? `${p.district}, ${p.state}` : p.state)
 const remember = p => store.set('ev-city', JSON.stringify({ name: p.name, state: p.state, lat: p.lat, lon: p.lon }))
 const startAt = p => { remember(p); begin(p) }
-function begin(p) { note({ from: p, to: dest, route: '', station: '' }, true); planScreen(p, dest) }
+function begin(p, near = false) { note({ from: p, to: dest, near, all: false, route: '', station: '' }, true); planScreen(p, dest) }
 
 // Finds the driver. say(text) shows progress or what went wrong. Gives back a place, or null.
 // Not remembered for next time, because you may have moved by then.
@@ -117,14 +121,14 @@ async function findMe(say) {
   const town = nearest(places, at)
   return { ...at, name: 'Your location', mine: true, state: town?.state, near: town?.name, rough: accuracy > 2000 ? Math.round(accuracy / 1000) : 0 }
 }
-async function startHere() {
-  const button = app.querySelector('#here'), said = app.querySelector('#hereSaid')
+async function startHere(near) {
+  const button = app.querySelector(near ? '#close' : '#here'), said = app.querySelector('#hereSaid')
   button.disabled = true
   const me = await findMe(t => { said.textContent = t })
   button.disabled = false
   if (!me || !button.isConnected) return // or they picked a town while waiting
   tab.set(me)
-  begin(me)
+  begin(me, near)
 }
 
 const nothing = q => `<p class="none">We can’t find “${esc(q.trim())}”. Check the spelling or try the nearest bigger town. Places outside India are coming soon.</p>`
@@ -194,15 +198,16 @@ async function planScreen(from, dest = null) {
   app.innerHTML = `<main class="plan">
     <section class="panel">
       <header class="bar"><p class="brand">Next Charge</p><button id="change" class="link">Change city</button></header>
-      <h1>Plan your trip</h1>
+      <div class="tabs" role="group" aria-label="What to show"><button type="button" id="tabTrip">Plan a trip</button><button type="button" id="tabNear">Chargers nearby</button></div>
+      <h1 id="title"></h1>
       <button class="link at">I’m at a charger</button>
       <form id="form">
-        <div class="pick"><label for="from">From</label>
+        <div class="pick"><label for="from" id="fromLabel">From</label>
           <div class="entry"><input id="from" type="search" role="combobox" aria-expanded="false" aria-controls="fromList" aria-autocomplete="list" autocomplete="off" placeholder="Town, sight or address">
             <button type="button" class="locate" id="locate" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/><circle class="f" cx="12" cy="12" r="2.6"/></svg></button></div>
           <ul id="fromList" class="found" role="listbox" aria-label="Places to start from" hidden></ul>
           <p class="hint" id="fromSaid" role="status">${from.near ? `Near ${esc(from.near)}, ${esc(from.state)}. ` : ''}${from.rough ? `Your device could only place you within about ${from.rough} km. If the map looks wrong, choose a town instead.` : ''}</p></div>
-        <div class="pick"><label for="to">Going to</label>
+        <div class="trip"><div class="pick"><label for="to">Going to</label>
           <input id="to" type="search" role="combobox" aria-expanded="false" aria-controls="toList" aria-autocomplete="list" autocomplete="off" placeholder="Town, sight or address">
           <ul id="toList" class="found" role="listbox" aria-label="Places" hidden></ul><p id="toError" class="alert" role="alert" hidden>Choose a place from the list, or tap the map.</p>
           <p class="hint">Or tap any spot on the map.</p></div>
@@ -210,9 +215,10 @@ async function planScreen(from, dest = null) {
         <label>Highway range on a full charge<output id="rangeOut"></output><input id="range" type="range" min="120" max="600" step="10" value="${car.range}"></label>
         <p class="hint" id="rangeHint"></p>
         <label>Battery when you leave<output id="startOut"></output><input id="start" type="range" min="20" max="100" step="5" value="${car.start}"></label>
-        <button class="primary">Plan trip</button>
+        <button class="primary">Plan trip</button></div>
       </form>
       <div id="result" aria-live="polite"></div>
+      <div id="closest" hidden></div>
       <p class="credit">Chargers from the <a href="https://ev.reclaim.city" target="_blank" rel="noopener">EV Charge India dataset</a>, including © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), and <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), merged<span id="asof"></span>. <a href="/chargers.json" download>Download our merged list</a> (ODbL). Towns from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), sights from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Place search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>. Places near chargers from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL). Routes by OSRM.</p>
     </section>
     <section class="mapwrap" aria-label="Map of chargers"><div id="map"></div>
@@ -244,6 +250,44 @@ async function planScreen(from, dest = null) {
   const network = dropdown($('#network'), { label: 'Networks', many: true, value: [], groups: [everyNetwork], onChange: () => box.onchange() })
   labels()
   scrollTo(0, 0) // the map is at the top on phones
+  // The closest chargers, numbered as on the map.
+  let most = 10
+  const drawNear = () => {
+    const box = $('#closest'), all = closest(chargers.filter(c => matches(c, shown())), from), within = all.filter(c => c.away <= 50), list = (within.length ? within : all.slice(0, 3)).slice(0, most)
+    const kind = filters.plugs.length ? '' : `<div class="tabs fast" role="group" aria-label="Which chargers"><button type="button" data-all="" aria-pressed="${!here.all}">Fast (CCS2)</button><button type="button" data-all="1" aria-pressed="${here.all}">All, with slow ones</button></div>`
+    box.innerHTML = `${kind}${!list.length ? '<p class="alert">No chargers match your filters. Try removing some.</p>' : `${within.length ? '' : '<p class="alert">None within 50 km. These are the closest.</p>'}<ol class="nearest">${list.map((c, i) => {
+      const [k, t] = trust(c), use = filters.plugs.length || here.all ? c : forTrip(c, ['c'])
+      return `<li><span class="n" aria-hidden="true">${i + 1}</span><div><h3><button class="link" data-id="${esc(c.id)}">${esc(c.name)}</button></h3><p><b>${c.away < 0.95 ? `${Math.max(1, Math.round(c.away * 10)) * 100} m` : `${c.away < 10 ? c.away.toFixed(1) : Math.round(c.away)} km`} away</b></p><p>${plugText(use)}</p><p class="around">${esc(around(c)[0])}</p><p class="trust ${k}">${t}</p>${busy(c)}<a class="go" data-go="${esc(c.id)}" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}" target="_blank" rel="noopener">Get directions</a></div></li>` }).join('')}</ol>${within.length > most ? '<button type="button" class="second" id="more">Show more</button>' : ''}<p class="hint">Distances are in a straight line, so the drive is usually longer.</p>`}`
+    box.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => openCharger(b.dataset.id) })
+    box.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => visits.headed(b.dataset.go, Date.now() + 30 * 6e4) })
+    box.querySelectorAll('[data-all]').forEach(b => { b.onclick = () => { most = 10; note({ all: !!b.dataset.all }); map?.filter(shown(), false); nearText(); box.querySelector('.fast [aria-pressed=true]')?.focus() } })
+    const more = box.querySelector('#more')
+    if (more) more.onclick = () => { const was = most; most += 10; drawNear(); box.querySelectorAll('[data-id]')[was]?.focus() }
+    map?.mark(list, openCharger)
+  }
+  const view = () => {
+    $('#title').textContent = here.near ? 'Chargers nearby' : 'Plan your trip'
+    $('#fromLabel').textContent = here.near ? 'Near' : 'From'
+    $('#tabNear').setAttribute('aria-pressed', String(here.near)); $('#tabTrip').setAttribute('aria-pressed', String(!here.near))
+    $('.trip').hidden = $('#result').hidden = here.near
+    $('#closest').hidden = !here.near
+    $('.plan').classList.toggle('near', here.near)
+    map?.resize()
+  }
+  // Swaps between planning a trip and the closest chargers, keeping the place, the filters and where they were going.
+  // plan: false when a trip is about to be loaded anyway.
+  setView = (near, plan = true) => {
+    if (near === here.near) return
+    note({ near, station: '' }, true)
+    view()
+    trip = null; request++; $('#result').innerHTML = ''
+    map?.closeSpot(); map?.show(null, [], undefined, [], undefined, near || !plan)
+    showFor(false)
+    if (!near && plan && to) load(from, to)
+  }
+  $('#tabNear').onclick = () => setView(true)
+  $('#tabTrip').onclick = () => setView(false)
+  view()
   nearText = () => {
     if (!chargers.length) return
     const found = chargers.filter(c => Math.abs(c.lat - from.lat) < 0.3 && km(c, from) <= 30 && matches(c, shown())), n = found.length, quick = found.filter(isCar).length
@@ -253,6 +297,7 @@ async function planScreen(from, dest = null) {
     $('#count').textContent = active()
     $('#menu').setAttribute('aria-label', filtered() ? `Filters, ${active()} on` : 'Filters')
     $('#clear').hidden = !filtered()
+    if (here.near) drawNear()
   }
   const box = $('#filterBox')
   const showFilters = () => { // sets the menu to match the filters in use
@@ -268,7 +313,7 @@ async function planScreen(from, dest = null) {
     $('#allPlugs').textContent = on.length === PLUGS.length ? 'Clear' : 'Select all'
     $('#plugHint').textContent = !on.length ? 'None selected, so every plug is shown.' : `Trips only use and show ${use.map(plugName).join(', ')} chargers${use[0] === 'c' ? ', the fast plug most electric cars here use. Type 6 is for scooters' : ''}.`
   }
-  const setFilters = f => { Object.assign(filters, { flex: false }, f); note({}); showFilters(); nearText(); map?.filter(shown()); if (trip) render() }
+  const setFilters = f => { Object.assign(filters, { flex: false }, f); note({}); showFilters(); nearText(); map?.filter(shown(), !here.near); if (trip) render() }
   useFilters = f => { setFilters(f); toResult() }
   const readPlugs = () => { const on = [...box.querySelectorAll('[name=plug]:checked')].map(i => i.value); return on.length === PLUGS.length ? [] : on }
   const none = () => { box.querySelectorAll('[name=plug]').forEach(i => { i.checked = false }); plugsText() }
@@ -321,11 +366,13 @@ async function planScreen(from, dest = null) {
   $('#form').onsubmit = e => {
     e.preventDefault()
     if (nowFrom.value !== from.name) { settleFrom(); if (!nowFrom.isConnected) return }
+    if (here.near) return nowFrom.blur()
     if (!to) settle()
     if (to) { $('#to').blur(); load(from, to) } else { $('#toError').hidden = false; $('#to').focus() }
   }
   // A destination chosen on the map. The old route goes, but the view stays where it is until the new one is ready.
   goTo = p => {
+    setView(false, false)
     to = p; $('#to').value = p.name; $('#toError').hidden = true
     note({ to: p, route: '', station: '' }, true)
     if (trip) map?.show(null, [], undefined, [], undefined, true)
@@ -338,9 +385,9 @@ async function planScreen(from, dest = null) {
     const b = card.querySelector('.go')
     if (b) b.onclick = async () => { b.disabled = true; b.textContent = 'Finding the route…'; await goTo(p); popup.remove() }
   }
-  if (dest) { to = dest; $('#to').value = dest.name; load(from, dest) }
-  reports.refresh()
+  if (dest) { to = dest; $('#to').value = dest.name; if (!here.near) load(from, dest) }
   const el = $('#map')
+  reports.refresh().then(() => { if (here.near && el.isConnected) nearText() })
   try {
     const [{ createMap }] = await Promise.all([import('./map.js'), chargersReady().catch(e => console.error(e))])
     if (!el.isConnected) return
@@ -353,7 +400,7 @@ async function planScreen(from, dest = null) {
     } else $('#near').textContent = 'We couldn’t load the chargers. Check your connection and reload.'
     if (fetched) $('#asof').textContent = ` ${fetched}`
     map = createMap(el, chargers, openCharger, from, shown(), onSpot)
-    if (trip) render()
+    redraw()
   } catch (e) { console.error(e); if (el.isConnected) el.innerHTML = '<p class="nomap">The map could not load here. Trip planning still works.</p>' }
 }
 
@@ -576,7 +623,7 @@ function openCharger(id) {
     box.innerHTML = ''
     said.textContent = 'Checking that you’re at the charger…'
     const r = await reports.send(c, status, reason)
-    if (trip) render()
+    redraw()
     if (!said.isConnected) return
     said.textContent = r.message
     said.classList.toggle('sent', r.shared)
@@ -610,7 +657,7 @@ async function openAddress(back) {
   const lost = from?.mine && !(from = tab.get()) // a link shared by someone who started from their own location
   const to = at.to?.mine ? null : at.to
   if (!from && !location.search && !back) from = savedStart() // going back shows the start screen itself
-  Object.assign(here, { from: from ?? null, to: from ? to : null, route: at.route, use: at.use, station: at.station })
+  Object.assign(here, { from: from ?? null, to: from ? to : null, near: at.near, all: at.all, route: at.route, use: at.use, station: at.station })
   if (!from) return cityScreen(lost ? `This trip${to ? ` to ${esc(to.name)}` : ''} started from a driver’s own location. Select where you’re starting from.` : '', to)
   note({})
   planScreen(from, to && to.name === from.name && to.lat === from.lat ? null : to)
@@ -621,5 +668,5 @@ addEventListener('popstate', show)
 show()
 const relist = () => { const q = app.querySelector('#q'); if (q) cityList(q.value) }
 sightsReady.then(relist)
-chargersReady().then(() => { relist(); checkin.setup(chargers, () => { if (trip) render() }) }).catch(e => console.error(e))
+chargersReady().then(() => { relist(); checkin.setup(chargers, redraw) }).catch(e => console.error(e))
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(console.error)
