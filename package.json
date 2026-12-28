@@ -1,0 +1,30 @@
+{
+  "name": "ev-trip-planner",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "node scripts/import-chargers.mjs",
+    "start": "npm run build && npm run db:local && wrangler dev --port 5178",
+    "api": "npm run db:local && wrangler dev --port 8787",
+    "db:local": "wrangler d1 migrations apply next-charge --local",
+    "deploy": "npm test && npm run build && wrangler d1 migrations apply next-charge --remote && wrangler deploy",
+    "amenities": "node scripts/import-amenities.mjs",
+    "sights": "node scripts/import-sights.mjs",
+    "places": "node scripts/import-places.mjs",
+    "routes": "node scripts/import-routes.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.1",
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

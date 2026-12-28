@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [{ "name": "ev-app", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "/Users/pranavprakashkj/Projects/ev/ev-app", "start"], "port": 5178 }] }

@@ -1,0 +1,4527 @@
+{
+ "planned": "2026-12-28",
+ "routes": [
+  {
+   "from": "Bengaluru",
+   "to": "Mysuru",
+   "km": 141,
+   "hours": 1.95,
+   "near": 77,
+   "fast": 39,
+   "picks": [
+    {
+     "name": "KA | Bidadi | Coca - Cola",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 28
+    },
+    {
+     "name": "McDonalds Muddur (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 73
+    },
+    {
+     "name": "Hotel Udupi Utsav Sundahalli Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 107
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 44,
+     "stops": []
+    },
+    "350": {
+     "arrive": 60,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Chennai",
+   "km": 326,
+   "hours": 4.03,
+   "near": 175,
+   "fast": 87,
+   "picks": [
+    {
+     "name": "Vishnu Bhawan (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 28
+    },
+    {
+     "name": "S.S.FUEL CENTRE",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 141
+    },
+    {
+     "name": "Jiobp Hotel Shri Ramanaas",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 249
+    },
+    {
+     "name": "TN | Sriperumbudur | Pondur - Oragadam",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 282
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 23,
+     "stops": [
+      {
+       "name": "Park Inn by Radisson, Vellore",
+       "network": "",
+       "kw": 60,
+       "at": 189,
+       "off": 5,
+       "arrive": 22,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 48,
+     "stops": [
+      {
+       "name": "ARS Residency",
+       "network": "OnePlug",
+       "kw": 60,
+       "at": 216,
+       "off": 2,
+       "arrive": 38,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Hyderabad",
+   "km": 565,
+   "hours": 7.63,
+   "near": 186,
+   "fast": 89,
+   "picks": [
+    {
+     "name": "Shell Recharge Kogilu Main Road",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 16
+    },
+    {
+     "name": "Kapoors Cafe (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 138
+    },
+    {
+     "name": "AP | Anantpur | Mcdonald's",
+     "network": "ChargeZone",
+     "kw": 120,
+     "at": 198
+    },
+    {
+     "name": "AP | Miduthuru | Blue Moon Hampi Delight Motel & Restaurant",
+     "network": "Hyundai",
+     "kw": 150,
+     "at": 250
+    },
+    {
+     "name": "chargeMOD | EasyCharge EVCS | Kurnool",
+     "network": "chargeMOD",
+     "kw": 180,
+     "at": 350
+    },
+    {
+     "name": "TS | Pullur | Lepakshi Multicuisine Restaurant",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 362
+    },
+    {
+     "name": "TS | Bhoothpur | Udupi Sree Krishna Grand",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 472
+    },
+    {
+     "name": "Chat Pata Grand",
+     "network": "Adani Total Energies",
+     "kw": 60,
+     "at": 508
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 28,
+     "stops": [
+      {
+       "name": "AP | Anantpur | Mcdonald's",
+       "network": "ChargeZone",
+       "kw": 120,
+       "at": 198,
+       "off": 0,
+       "arrive": 21,
+       "leave": 80
+      },
+      {
+       "name": "AP | Kurnool | H8 Restaurant",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 346,
+       "off": 0,
+       "arrive": 21,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Nandika Restaurant",
+       "network": "Jio-bp Pulse",
+       "kw": 90,
+       "at": 435,
+       "off": 0,
+       "arrive": 44,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 22,
+     "stops": [
+      {
+       "name": "Statiq Cubestop Anantpur Station",
+       "network": "Statiq",
+       "kw": 120,
+       "at": 176,
+       "off": 0,
+       "arrive": 50,
+       "leave": 80
+      },
+      {
+       "name": "Statiq Athidhi 44 Drive-in Station",
+       "network": "Statiq",
+       "kw": 60,
+       "at": 362,
+       "off": 0,
+       "arrive": 27,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Panaji",
+   "km": 601,
+   "hours": 7.69,
+   "near": 153,
+   "fast": 78,
+   "picks": [
+    {
+     "name": "Zeon x TATA.ev | T.Begur | Paakashala",
+     "network": "Zeon Charging",
+     "kw": 200,
+     "at": 36
+    },
+    {
+     "name": "Hotel Naivedya Sira (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 127
+    },
+    {
+     "name": "KA | Hiriyur | Purohit Hotel - 1",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 173
+    },
+    {
+     "name": "Statiq x TATA.ev Hotel Nisarga Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 288
+    },
+    {
+     "name": "KA | Haveri | Nayra Petrol Pump",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 317
+    },
+    {
+     "name": "Highway Tadka (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 442
+    },
+    {
+     "name": "2004446-SHREE SWAMI SAMARTH AGENCIES",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 578
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 17,
+     "stops": [
+      {
+       "name": "Jiobp Hotel Aroma Natural Veg",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 141,
+       "off": 0,
+       "arrive": 44,
+       "leave": 80
+      },
+      {
+       "name": "Shiva Hotel Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 284,
+       "off": 0,
+       "arrive": 23,
+       "leave": 80
+      },
+      {
+       "name": "Highway Tadka (Charge_IN by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 442,
+       "off": 0,
+       "arrive": 17,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 20,
+     "stops": [
+      {
+       "name": "Chitradurga | Hotel Guruprasad Veg",
+       "network": "Zeon Charging",
+       "kw": 120,
+       "at": 189,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Punjab Junction Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 389,
+       "off": 0,
+       "arrive": 23,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Ooty",
+   "km": 296,
+   "hours": 4.05,
+   "near": 94,
+   "fast": 48,
+   "picks": [
+    {
+     "name": "KA | Bidadi | Coca - Cola",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 28
+    },
+    {
+     "name": "McDonalds Muddur (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 73
+    },
+    {
+     "name": "Mysuru | Manipal Hospital",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 134
+    },
+    {
+     "name": "Vana Vihar Resort Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 211
+    },
+    {
+     "name": "Sasthapuri Hotels",
+     "network": "ChargeZone",
+     "kw": 30,
+     "at": 247
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "Shell Recharge Mandakalli",
+       "network": "Shell Recharge",
+       "kw": 120,
+       "at": 147,
+       "off": 0,
+       "arrive": 41,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 16,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Madikeri",
+   "km": 254,
+   "hours": 3.37,
+   "near": 90,
+   "fast": 53,
+   "picks": [
+    {
+     "name": "KA | Bidadi | Coca - Cola",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 28
+    },
+    {
+     "name": "McDonalds Muddur (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 73
+    },
+    {
+     "name": "Mysore | Adithya Tech Park",
+     "network": "Zeon Charging",
+     "kw": 150,
+     "at": 148
+    },
+    {
+     "name": "Kushalnagar | Zeon Urs Kar",
+     "network": "Zeon Charging",
+     "kw": 60,
+     "at": 228
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 32,
+     "stops": [
+      {
+       "name": "Mysuru | Manipal Hospital",
+       "network": "Zeon Charging",
+       "kw": 120,
+       "at": 135,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 27,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Mangaluru",
+   "km": 363,
+   "hours": 4.76,
+   "near": 101,
+   "fast": 47,
+   "picks": [
+    {
+     "name": "Zeon x TATA.ev | T.Begur | Paakashala",
+     "network": "Zeon Charging",
+     "kw": 200,
+     "at": 36
+    },
+    {
+     "name": "Ganga Filling Station",
+     "network": "HPCL eCharge",
+     "kw": 60,
+     "at": 74
+    },
+    {
+     "name": "Sree Autos Tiptur Charging Station",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 141
+    },
+    {
+     "name": "Statiq x TATA.ev Hotel Shiv Surya Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 221
+    },
+    {
+     "name": "Birwa Hotel Nelyadi Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 294
+    },
+    {
+     "name": "Shakthi Charging Station",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 338
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 23,
+     "stops": [
+      {
+       "name": "Nandini Cafe Moo flavors of life",
+       "network": "Highway Delite",
+       "kw": 60,
+       "at": 117,
+       "off": 0,
+       "arrive": 53,
+       "leave": 80
+      },
+      {
+       "name": "Statiq x TATA.ev Hotel Shiv Surya Station",
+       "network": "Statiq",
+       "kw": 120,
+       "at": 221,
+       "off": 0,
+       "arrive": 38,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 39,
+     "stops": [
+      {
+       "name": "Statiq x TATA.ev Hotel Shiv Surya Station",
+       "network": "Statiq",
+       "kw": 120,
+       "at": 221,
+       "off": 0,
+       "arrive": 37,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Coimbatore",
+   "km": 333,
+   "hours": 4.48,
+   "near": 181,
+   "fast": 83,
+   "picks": [
+    {
+     "name": "Jiobp Electronic City-3, Hulimangala -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 20
+    },
+    {
+     "name": "Relux 30KW Hotel Himalaya",
+     "network": "",
+     "kw": 30,
+     "at": 105
+    },
+    {
+     "name": "Near Thoppur Toll Plaza | Arabian Garden Seafood Restaurant",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 135
+    },
+    {
+     "name": "T Manoharn",
+     "network": "HPCL eCharge",
+     "kw": 15,
+     "at": 178
+    },
+    {
+     "name": "Vijayamangalam Toll | Pannaiyar Bakes",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 256
+    },
+    {
+     "name": "Karumathampatti | Hotel Saravana Bhavan",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 301
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 39,
+     "stops": [
+      {
+       "name": "Kaapi Stop",
+       "network": "OnePlug",
+       "kw": 120,
+       "at": 134,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Chinnus Cafe",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 230,
+       "off": 0,
+       "arrive": 42,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 24,
+     "stops": [
+      {
+       "name": "Thoppur Toll Plaza",
+       "network": "Relux Electric",
+       "kw": 82,
+       "at": 136,
+       "off": 0,
+       "arrive": 61,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Kochi",
+   "km": 502,
+   "hours": 7.1,
+   "near": 296,
+   "fast": 134,
+   "picks": [
+    {
+     "name": "Jiobp Electronic City-3, Hulimangala -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 20
+    },
+    {
+     "name": "Annai Ananda Bhavan Restaurant",
+     "network": "",
+     "kw": 60,
+     "at": 121
+    },
+    {
+     "name": "Near Thoppur Toll Plaza | Arabian Garden Seafood Restaurant",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 135
+    },
+    {
+     "name": "Paradise Family Restaurent",
+     "network": "Relux Electric",
+     "kw": 120,
+     "at": 245
+    },
+    {
+     "name": "Vijayamangalam Toll | Pannaiyar Bakes",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 256
+    },
+    {
+     "name": "Sundaram Motors Coimbatore",
+     "network": "ChargeZone",
+     "kw": 180,
+     "at": 332
+    },
+    {
+     "name": "Thrissur | Hilite Mall",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 434
+    },
+    {
+     "name": "Taj Vivanta Ernakulam",
+     "network": "Tata Power",
+     "kw": 120,
+     "at": 484
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 27,
+     "stops": [
+      {
+       "name": "Kaapi Stop",
+       "network": "OnePlug",
+       "kw": 120,
+       "at": 134,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      },
+      {
+       "name": "BEES - Be Energy Efficient Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 243,
+       "off": 0,
+       "arrive": 36,
+       "leave": 80
+      },
+      {
+       "name": "Le Sky Dine EVCS - GO EC",
+       "network": "GO EC",
+       "kw": 60,
+       "at": 370,
+       "off": 0,
+       "arrive": 29,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 16,
+     "stops": [
+      {
+       "name": "Hotel Ariyas Homely Veg",
+       "network": "OnePlug",
+       "kw": 120,
+       "at": 280,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Munnar",
+   "km": 430,
+   "hours": 6.93,
+   "near": 140,
+   "fast": 65,
+   "picks": [
+    {
+     "name": "Jiobp Electronic City-3, Hulimangala -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 20
+    },
+    {
+     "name": "Annai Ananda Bhavan Restaurant",
+     "network": "",
+     "kw": 60,
+     "at": 121
+    },
+    {
+     "name": "Near Thoppur Toll Plaza | Arabian Garden Seafood Restaurant",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 135
+    },
+    {
+     "name": "Paradise Family Restaurent",
+     "network": "Relux Electric",
+     "kw": 120,
+     "at": 245
+    },
+    {
+     "name": "Zeon x TATA.ev | Tiruppur - Palladam rd | Zudio",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 287
+    },
+    {
+     "name": "Udumalpet  | Thangammal Complex",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 342
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 22,
+     "stops": [
+      {
+       "name": "Thoppur Toll Plaza",
+       "network": "Relux Electric",
+       "kw": 82,
+       "at": 136,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      },
+      {
+       "name": "Zeon x TATA.ev | Tiruppur - Palladam rd | Zudio",
+       "network": "Zeon Charging",
+       "kw": 120,
+       "at": 287,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 23,
+     "stops": [
+      {
+       "name": "Jiobp Chinnus Cafe",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 230,
+       "off": 0,
+       "arrive": 34,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Tirupati",
+   "km": 258,
+   "hours": 3.24,
+   "near": 108,
+   "fast": 55,
+   "picks": [
+    {
+     "name": "Vishnu Bhawan (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 28
+    },
+    {
+     "name": "SVES -120kW",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 185
+    },
+    {
+     "name": "Adyar Ananda Bhavan (A2B) (Charge IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 208
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 36,
+     "stops": [
+      {
+       "name": "AP | Palamaner | Palle Ruchulu Restaurant",
+       "network": "ChargeZone",
+       "kw": 90,
+       "at": 148,
+       "off": 1,
+       "arrive": 41,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 26,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Puducherry",
+   "km": 334,
+   "hours": 4.53,
+   "near": 106,
+   "fast": 58,
+   "picks": [
+    {
+     "name": "Vishnu Bhawan (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 28
+    },
+    {
+     "name": "S.S.FUEL CENTRE",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 140
+    },
+    {
+     "name": "Relux Charging Station - Golden Temple",
+     "network": "Relux Electric",
+     "kw": 120,
+     "at": 185
+    },
+    {
+     "name": "R R fuels",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 224
+    },
+    {
+     "name": "Hotel Aaryas Garden - Tindivanam",
+     "network": "Relux Electric",
+     "kw": 120,
+     "at": 295
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 20,
+     "stops": [
+      {
+       "name": "Relux Charging Station - Golden Temple",
+       "network": "Relux Electric",
+       "kw": 120,
+       "at": 185,
+       "off": 1,
+       "arrive": 26,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 33,
+     "stops": [
+      {
+       "name": "Jiobp Sidsha Restaurant",
+       "network": "Jio-bp Pulse",
+       "kw": 120,
+       "at": 174,
+       "off": 4,
+       "arrive": 49,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Hampi",
+   "km": 338,
+   "hours": 4.24,
+   "near": 101,
+   "fast": 54,
+   "picks": [
+    {
+     "name": "Zeon x TATA.ev | T.Begur | Paakashala",
+     "network": "Zeon Charging",
+     "kw": 200,
+     "at": 36
+    },
+    {
+     "name": "Tumkur | Hotel Sri Nanjundeshwara",
+     "network": "Zeon Charging",
+     "kw": 180,
+     "at": 59
+    },
+    {
+     "name": "Hotel Naivedya Sira (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 127
+    },
+    {
+     "name": "KA | Hiriyur | Purohit Hotel - 1",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 172
+    },
+    {
+     "name": "Anand Vihar Veg NH 50 Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 246
+    },
+    {
+     "name": "Zeon x TATA.ev  | Hosapete |  Maitri Heritage",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 303
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 15,
+     "stops": [
+      {
+       "name": "Akshara Pure Veg Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 177,
+       "off": 0,
+       "arrive": 29,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 34,
+     "stops": [
+      {
+       "name": "Akshara Pure Veg Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 177,
+       "off": 0,
+       "arrive": 49,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Chikkamagaluru",
+   "km": 236,
+   "hours": 3.13,
+   "near": 77,
+   "fast": 37,
+   "picks": [
+    {
+     "name": "Zeon x TATA.ev | T.Begur | Paakashala",
+     "network": "Zeon Charging",
+     "kw": 200,
+     "at": 36
+    },
+    {
+     "name": "Tumkur | Hotel Sri Nanjundeshwara",
+     "network": "Zeon Charging",
+     "kw": 180,
+     "at": 59
+    },
+    {
+     "name": "Kibbanahalli Cross | KTC Hotel",
+     "network": "Zeon Charging",
+     "kw": 60,
+     "at": 119
+    },
+    {
+     "name": "Rachana service station",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 199
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 32,
+     "stops": [
+      {
+       "name": "Nandini Cafe Moo flavors of life",
+       "network": "Highway Delite",
+       "kw": 60,
+       "at": 117,
+       "off": 0,
+       "arrive": 53,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 33,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Wayanad",
+   "km": 278,
+   "hours": 3.65,
+   "near": 98,
+   "fast": 47,
+   "picks": [
+    {
+     "name": "KA | Bidadi | Coca - Cola",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 28
+    },
+    {
+     "name": "McDonalds Muddur (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 73
+    },
+    {
+     "name": "Mysuru | Manipal Hospital",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 135
+    },
+    {
+     "name": "Bandipur Heritage Village Resort",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 207
+    },
+    {
+     "name": "Electriva Kerala - Palakkad Chittoor Thathamangalam - EESL",
+     "network": "Electriva",
+     "kw": 142,
+     "at": 240
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 23,
+     "stops": [
+      {
+       "name": "Mysuru | Manipal Hospital",
+       "network": "Zeon Charging",
+       "kw": 120,
+       "at": 135,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 21,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Kodaikanal",
+   "km": 413,
+   "hours": 6.18,
+   "near": 117,
+   "fast": 57,
+   "picks": [
+    {
+     "name": "Jiobp Electronic City-3, Hulimangala -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 20
+    },
+    {
+     "name": "Relux 30KW Hotel Himalaya",
+     "network": "",
+     "kw": 30,
+     "at": 105
+    },
+    {
+     "name": "Near Thoppur Toll Plaza | Arabian Garden Seafood Restaurant",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 135
+    },
+    {
+     "name": "Statiq CAI Auto Station",
+     "network": "Statiq",
+     "kw": 60,
+     "at": 234
+    },
+    {
+     "name": "Erode | Westside, Barbeque Nation",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 238
+    },
+    {
+     "name": "Dharapuram | Hotel Apoorvaa Express",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 321
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 43,
+     "stops": [
+      {
+       "name": "Kaapi Stop",
+       "network": "OnePlug",
+       "kw": 120,
+       "at": 134,
+       "off": 0,
+       "arrive": 46,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Chinnus Cafe",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 227,
+       "off": 4,
+       "arrive": 41,
+       "leave": 80
+      },
+      {
+       "name": "Dharapuram | Hotel Apoorvaa Express",
+       "network": "Zeon Charging",
+       "kw": 120,
+       "at": 321,
+       "off": 0,
+       "arrive": 41,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 26,
+     "stops": [
+      {
+       "name": "Jiobp Chinnus Cafe",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 227,
+       "off": 4,
+       "arrive": 34,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Bengaluru",
+   "to": "Mumbai",
+   "km": 983,
+   "hours": 12.13,
+   "near": 379,
+   "fast": 171,
+   "picks": [
+    {
+     "name": "Zeon x TATA.ev | T.Begur | Paakashala",
+     "network": "Zeon Charging",
+     "kw": 200,
+     "at": 36
+    },
+    {
+     "name": "KA | Hiriyur | Purohit Hotel - 1",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 173
+    },
+    {
+     "name": "Zeon x TATA.ev  | Hosapete |  Maitri Heritage",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 303
+    },
+    {
+     "name": "Statiq MR Residency Station",
+     "network": "Statiq",
+     "kw": 60,
+     "at": 422
+    },
+    {
+     "name": "KA | Vijayapura | Vijaypura Bypass",
+     "network": "ChargeZone",
+     "kw": 120,
+     "at": 525
+    },
+    {
+     "name": "Statiq Hotel Shree Veg Solapur Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 726
+    },
+    {
+     "name": "Krushna Kamal (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 747
+    },
+    {
+     "name": "Khopoli_FAST CHARGER 180KW",
+     "network": "Amik Technologies",
+     "kw": 180,
+     "at": 918
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 16,
+     "stops": [
+      {
+       "name": "Chitradurga | Paakashala",
+       "network": "Zeon Charging",
+       "kw": 100,
+       "at": 200,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      },
+      {
+       "name": "VAISHNAVI FILLING STATION",
+       "network": "HPCL eCharge",
+       "kw": 30,
+       "at": 355,
+       "off": 0,
+       "arrive": 18,
+       "leave": 80
+      },
+      {
+       "name": "S-Hyper Mart",
+       "network": "",
+       "kw": 60,
+       "at": 518,
+       "off": 0,
+       "arrive": 15,
+       "leave": 80
+      },
+      {
+       "name": "Amol petroleum",
+       "network": "HPCL eCharge",
+       "kw": 30,
+       "at": 673,
+       "off": 0,
+       "arrive": 18,
+       "leave": 80
+      },
+      {
+       "name": "MH | Pune | Seasons Mall",
+       "network": "Hyundai",
+       "kw": 60,
+       "at": 827,
+       "off": 2,
+       "arrive": 18,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 32,
+     "stops": [
+      {
+       "name": "Anand Vihar Veg NH 50 Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 246,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      },
+      {
+       "name": "KUDALASANGAM FUELS",
+       "network": "HPCL eCharge",
+       "kw": 30,
+       "at": 438,
+       "off": 0,
+       "arrive": 25,
+       "leave": 80
+      },
+      {
+       "name": "M/S JAYWANT BHARAT PETROLEUM",
+       "network": "eDrive BPCL",
+       "kw": 60,
+       "at": 651,
+       "off": 0,
+       "arrive": 19,
+       "leave": 80
+      },
+      {
+       "name": "Statiq Hotel S4G Veg Theur Phata Station",
+       "network": "Statiq",
+       "kw": 60,
+       "at": 814,
+       "off": 0,
+       "arrive": 33,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Chennai",
+   "to": "Puducherry",
+   "km": 165,
+   "hours": 2.39,
+   "near": 82,
+   "fast": 43,
+   "picks": [
+    {
+     "name": "Shell Recharge Maduravoyal",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 11
+    },
+    {
+     "name": "Hotel Aaryas",
+     "network": "Relux Electric",
+     "kw": 120,
+     "at": 103
+    },
+    {
+     "name": "Tindivanam | Amirtha Veg Restaurant & Tea Time",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 123
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 34,
+     "stops": []
+    },
+    "350": {
+     "arrive": 53,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Chennai",
+   "to": "Tirupati",
+   "km": 135,
+   "hours": 1.73,
+   "near": 53,
+   "fast": 18,
+   "picks": [
+    {
+     "name": "TN | Chennai | TRR Motors - VECV",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 16
+    },
+    {
+     "name": "Hyundai Hotel Maruthi Veg Station",
+     "network": "Hyundai",
+     "kw": null,
+     "at": 55
+    },
+    {
+     "name": "AP | Puttur | Café Coffee Day",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 104
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 46,
+     "stops": []
+    },
+    "350": {
+     "arrive": 61,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Chennai",
+   "to": "Madurai",
+   "km": 456,
+   "hours": 6.32,
+   "near": 139,
+   "fast": 74,
+   "picks": [
+    {
+     "name": "Shell Recharge Maduravoyal",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 11
+    },
+    {
+     "name": "Hotel Aaryas",
+     "network": "Relux Electric",
+     "kw": 120,
+     "at": 103
+    },
+    {
+     "name": "Tindivanam | Amirtha Veg Restaurant & Tea Time",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 123
+    },
+    {
+     "name": "TN | Arasur | Sugam Hospitality",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 183
+    },
+    {
+     "name": "TN | Perambalur | Tulya Food Product",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 281
+    },
+    {
+     "name": "Hotel Ariyaas",
+     "network": "OnePlug",
+     "kw": 120,
+     "at": 306
+    },
+    {
+     "name": "Trichy | Viralimalai | Hotel Arun Cafe",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 354
+    },
+    {
+     "name": "LAXMI ENTERPRISES",
+     "network": "eDrive BPCL",
+     "kw": 3,
+     "at": 416
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 20,
+     "stops": [
+      {
+       "name": "Vikravandi Toll Plaza",
+       "network": "Relux Electric",
+       "kw": 60,
+       "at": 154,
+       "off": 0,
+       "arrive": 38,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Ariyaas",
+       "network": "OnePlug",
+       "kw": 120,
+       "at": 306,
+       "off": 0,
+       "arrive": 19,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 30,
+     "stops": [
+      {
+       "name": "Gowri Parvathi Bhavan Perambalur",
+       "network": "OnePlug",
+       "kw": 120,
+       "at": 280,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Chennai",
+   "to": "Coimbatore",
+   "km": 519,
+   "hours": 6.62,
+   "near": 209,
+   "fast": 100,
+   "picks": [
+    {
+     "name": "TN | Sriperumbudur | Pondur - Oragadam",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 45
+    },
+    {
+     "name": "Jiobp Hotel Shri Ramanaas",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 77
+    },
+    {
+     "name": "M/s. Tirukumaran Fuels",
+     "network": "eDrive BPCL",
+     "kw": 30,
+     "at": 166
+    },
+    {
+     "name": "Thiruvannamalai | Leaf Hotel",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 198
+    },
+    {
+     "name": "RAJ FUELS- kumarakottam",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 311
+    },
+    {
+     "name": "TN | Sangagiri | Devannagoundanur",
+     "network": "ChargeZone",
+     "kw": 120,
+     "at": 387
+    },
+    {
+     "name": "Zeon x TATA.ev | Sankagiri | Hotel Gowri Sankar | Cafe Club",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 391
+    },
+    {
+     "name": "Chengapalli | Chola Café",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 455
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 15,
+     "stops": [
+      {
+       "name": "TN | Tiruvannamalai | Hotel SEASONS",
+       "network": "Hyundai",
+       "kw": 60,
+       "at": 201,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      },
+      {
+       "name": "Adyar Ananda Bhavan Neikarapatti",
+       "network": "OnePlug",
+       "kw": 60,
+       "at": 357,
+       "off": 0,
+       "arrive": 17,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 34,
+     "stops": [
+      {
+       "name": "TN | Tiruvannamalai | Hotel SEASONS",
+       "network": "Hyundai",
+       "kw": 60,
+       "at": 201,
+       "off": 0,
+       "arrive": 43,
+       "leave": 80
+      },
+      {
+       "name": "Adyar Ananda Bhavan Neikarapatti",
+       "network": "OnePlug",
+       "kw": 60,
+       "at": 357,
+       "off": 0,
+       "arrive": 35,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Chennai",
+   "to": "Kodaikanal",
+   "km": 514,
+   "hours": 7.94,
+   "near": 135,
+   "fast": 74,
+   "picks": [
+    {
+     "name": "Shell Recharge Maduravoyal",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 11
+    },
+    {
+     "name": "Tindivanam | Amirtha Veg Restaurant & Tea Time",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 123
+    },
+    {
+     "name": "TN | Arasur | Sugam Hospitality",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 183
+    },
+    {
+     "name": "chargeMOD | SS EV Charging Station | Ulundurpet",
+     "network": "chargeMOD",
+     "kw": 120,
+     "at": 200
+    },
+    {
+     "name": "TN | Perambalur | Tulya Food Product",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 281
+    },
+    {
+     "name": "TN | Tiruchirappalli | Oxina Hyundai",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 333
+    },
+    {
+     "name": "Oddanchatram | Hotel Apoorva",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 445
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 22,
+     "stops": [
+      {
+       "name": "Hyundai Hotel Pushpagiri Station",
+       "network": "Hyundai",
+       "kw": null,
+       "at": 206,
+       "off": 0,
+       "arrive": 17,
+       "leave": 80
+      },
+      {
+       "name": "HOTEL HI-WAY KURINJI Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 368,
+       "off": 0,
+       "arrive": 15,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 15,
+     "stops": [
+      {
+       "name": "Sri Shwetha enterprises",
+       "network": "HPCL eCharge",
+       "kw": 30,
+       "at": 288,
+       "off": 0,
+       "arrive": 18,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Hyderabad",
+   "to": "Vijayawada",
+   "km": 273,
+   "hours": 3.62,
+   "near": 136,
+   "fast": 70,
+   "picks": [
+    {
+     "name": "Spider_Choutuppal",
+     "network": "Yocharge",
+     "kw": 120,
+     "at": 42
+    },
+    {
+     "name": "TATA Power x TATA.EV Hotel Vivera Narketpalle",
+     "network": "Tata Power",
+     "kw": 120,
+     "at": 79
+    },
+    {
+     "name": "TATA Power x TATA.EV 7 Midway Plaza â€“ Suryapet",
+     "network": "Tata Power",
+     "kw": 240,
+     "at": 126
+    },
+    {
+     "name": "MQ Cafe, Thotacherla, Andhra Pradesh",
+     "network": "EFill",
+     "kw": 60,
+     "at": 213
+    },
+    {
+     "name": "VOLTRAN Gollapudi",
+     "network": "Voltran",
+     "kw": 60,
+     "at": 261
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 27,
+     "stops": [
+      {
+       "name": "ThunderPlus EV Charge Hub, Hotel Logili, Suryapet",
+       "network": "Thunder Plus",
+       "kw": 120,
+       "at": 142,
+       "off": 0,
+       "arrive": 43,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 22,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Hyderabad",
+   "to": "Visakhapatnam",
+   "km": 561,
+   "hours": 7.13,
+   "near": 146,
+   "fast": 73,
+   "picks": [
+    {
+     "name": "Spider_Choutuppal",
+     "network": "Yocharge",
+     "kw": 120,
+     "at": 42
+    },
+    {
+     "name": "TATA Power x TATA.EV 7 Midway Plaza â€“ Suryapet",
+     "network": "Tata Power",
+     "kw": 240,
+     "at": 125
+    },
+    {
+     "name": "chargeMOD | VIVES EV HUB | VENKATAGIRI X ROAD",
+     "network": "chargeMOD",
+     "kw": 3,
+     "at": 189
+    },
+    {
+     "name": "Chargex Chrging Station",
+     "network": "",
+     "kw": 240,
+     "at": 350
+    },
+    {
+     "name": "Rajahmundry unit -1",
+     "network": "",
+     "kw": 240,
+     "at": 353
+    },
+    {
+     "name": "REVZ CHARGE",
+     "network": "Electrik Mobility",
+     "kw": 240,
+     "at": 455
+    },
+    {
+     "name": "Jiobp Dolphin Dhaba",
+     "network": "Jio-bp Pulse",
+     "kw": 180,
+     "at": 497
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 16,
+     "stops": [
+      {
+       "name": "ThunderPlus EV Charge Hub, Hotel Logili, Suryapet",
+       "network": "Thunder Plus",
+       "kw": 120,
+       "at": 141,
+       "off": 6,
+       "arrive": 41,
+       "leave": 80
+      },
+      {
+       "name": "SRI VENKATESWARA AGRO",
+       "network": "eDrive BPCL",
+       "kw": 60,
+       "at": 284,
+       "off": 8,
+       "arrive": 17,
+       "leave": 80
+      },
+      {
+       "name": "MSHSD SRI DHATRI ENTERPRISES",
+       "network": "HPCL eCharge",
+       "kw": 60,
+       "at": 399,
+       "off": 0,
+       "arrive": 31,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 20,
+     "stops": [
+      {
+       "name": "ThunderPlus EV Charge Hub, Hotel Logili, Suryapet",
+       "network": "Thunder Plus",
+       "kw": 120,
+       "at": 141,
+       "off": 6,
+       "arrive": 58,
+       "leave": 80
+      },
+      {
+       "name": "Chargex Chrging Station",
+       "network": "",
+       "kw": 240,
+       "at": 350,
+       "off": 0,
+       "arrive": 18,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Hyderabad",
+   "to": "Tirupati",
+   "km": 551,
+   "hours": 6.93,
+   "near": 124,
+   "fast": 57,
+   "picks": [
+    {
+     "name": "Chat Pata Grand",
+     "network": "Adani Total Energies",
+     "kw": 60,
+     "at": 57
+    },
+    {
+     "name": "TS | Bhoothpur | Udupi Sree Krishna Grand",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 93
+    },
+    {
+     "name": "TS | Pullur | Lepakshi Multicuisine Restaurant",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 203
+    },
+    {
+     "name": "chargeMOD | EasyCharge EVCS | Kurnool",
+     "network": "chargeMOD",
+     "kw": 180,
+     "at": 216
+    },
+    {
+     "name": "AP | Nandyal | Ruthvika EV Charging Station",
+     "network": "ChargeZone",
+     "kw": 120,
+     "at": 285
+    },
+    {
+     "name": "Flash Hub Charging Station",
+     "network": "FlashHub",
+     "kw": 240,
+     "at": 380
+    },
+    {
+     "name": "IOCL GIRI ASSOCIATES APPARAJUPET Charging Station",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 476
+    },
+    {
+     "name": "IOCL Kodur Filling Station",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 499
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "Jiobp Nandika Restaurant",
+       "network": "Jio-bp Pulse",
+       "kw": 90,
+       "at": 130,
+       "off": 0,
+       "arrive": 48,
+       "leave": 80
+      },
+      {
+       "name": "AP |  Nandyala | R R Parivaar Family Restaurant",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 273,
+       "off": 0,
+       "arrive": 23,
+       "leave": 80
+      },
+      {
+       "name": "Ameena ev charging station",
+       "network": "Yocharge",
+       "kw": 60,
+       "at": 404,
+       "off": 0,
+       "arrive": 28,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 31,
+     "stops": [
+      {
+       "name": "Statiq Athidhi 44 Drive-in Station",
+       "network": "Statiq",
+       "kw": 60,
+       "at": 203,
+       "off": 0,
+       "arrive": 42,
+       "leave": 80
+      },
+      {
+       "name": "VOLTRAN Mydukur",
+       "network": "Voltran",
+       "kw": 60,
+       "at": 380,
+       "off": 0,
+       "arrive": 29,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Kochi",
+   "to": "Munnar",
+   "km": 125,
+   "hours": 2.21,
+   "near": 75,
+   "fast": 39,
+   "picks": [
+    {
+     "name": "Thiruvankulam Thuruthiyil ECVS",
+     "network": "GO EC",
+     "kw": 60,
+     "at": 13
+    },
+    {
+     "name": "Pattakulam EV Super Charging Station",
+     "network": "GO EC",
+     "kw": 90,
+     "at": 55
+    },
+    {
+     "name": "Nest Homestay EVOK | Adimali",
+     "network": "chargeMOD",
+     "kw": 30,
+     "at": 109
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 50,
+     "stops": []
+    },
+    "350": {
+     "arrive": 64,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Kochi",
+   "to": "Thiruvananthapuram",
+   "km": 208,
+   "hours": 3.48,
+   "near": 134,
+   "fast": 66,
+   "picks": [
+    {
+     "name": "Kottayam | SHMC Wellness Centre",
+     "network": "Zeon Charging",
+     "kw": 90,
+     "at": 53
+    },
+    {
+     "name": "160kW GREEN ENERGY EV CHARGING STATION",
+     "network": "Bolt.Earth",
+     "kw": 160,
+     "at": 82
+    },
+    {
+     "name": "Karthika Residency Hotel EVCS - GO EC",
+     "network": "GO EC",
+     "kw": 80,
+     "at": 180
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 17,
+     "stops": []
+    },
+    "350": {
+     "arrive": 40,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Coimbatore",
+   "to": "Ooty",
+   "km": 101,
+   "hours": 1.85,
+   "near": 50,
+   "fast": 24,
+   "picks": [
+    {
+     "name": "Sri Vishnu Oil Traders",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 16
+    },
+    {
+     "name": "Mettupalayam | Zeon Charging Station Opposite to KFC",
+     "network": "Zeon Charging",
+     "kw": 120,
+     "at": 45
+    },
+    {
+     "name": "Annalakshmi Drive in Veg Restaurant",
+     "network": "OnePlug",
+     "kw": 15,
+     "at": 73
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 59,
+     "stops": []
+    },
+    "350": {
+     "arrive": 71,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Pune",
+   "km": 146,
+   "hours": 2.03,
+   "near": 207,
+   "fast": 88,
+   "picks": [
+    {
+     "name": "Shell Recharge Kholke Panvel",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 38
+    },
+    {
+     "name": "Khopoli_FAST CHARGER 180KW",
+     "network": "Amik Technologies",
+     "kw": 180,
+     "at": 63
+    },
+    {
+     "name": "Crystal Kia Axis Centra",
+     "network": "Tata Power",
+     "kw": 150,
+     "at": 134
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 42,
+     "stops": []
+    },
+    "350": {
+     "arrive": 58,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Panaji",
+   "km": 542,
+   "hours": 6.95,
+   "near": 173,
+   "fast": 74,
+   "picks": [
+    {
+     "name": "SHAHEED BAPURAO DHURGUDE AUTOWORK",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 12
+    },
+    {
+     "name": "Sony Petroleum",
+     "network": "HPCL eCharge",
+     "kw": 60,
+     "at": 107
+    },
+    {
+     "name": "Hotel Rajmudra (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 179
+    },
+    {
+     "name": "chargeMOD | Hotel Kalkai Krupa EVCS | Khed",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 210
+    },
+    {
+     "name": "Jiobp Hotel Alankar Deluxe",
+     "network": "Jio-bp Pulse",
+     "kw": 180,
+     "at": 321
+    },
+    {
+     "name": "Hotel Ankita (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 383
+    },
+    {
+     "name": "Jiobp Siddhi Cinema",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 454
+    },
+    {
+     "name": "Varsuk EV Fast Charging",
+     "network": "Yocharge",
+     "kw": 60,
+     "at": 521
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 17,
+     "stops": [
+      {
+       "name": "Jiobp Hotel Shelar Family Restaurant",
+       "network": "Jio-bp Pulse",
+       "kw": 90,
+       "at": 176,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      },
+      {
+       "name": "MH | Agave | Hotel Oceano Pacific",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 264,
+       "off": 0,
+       "arrive": 45,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Ankita (Charge_iN by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 383,
+       "off": 0,
+       "arrive": 32,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "Jiobp Hotel Shelar Family Restaurant",
+       "network": "Jio-bp Pulse",
+       "kw": 90,
+       "at": 176,
+       "off": 0,
+       "arrive": 50,
+       "leave": 80
+      },
+      {
+       "name": "Khanu | Devbhoomi Restaurant",
+       "network": "Zeon Charging",
+       "kw": 120,
+       "at": 334,
+       "off": 0,
+       "arrive": 35,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Ahmedabad",
+   "km": 502,
+   "hours": 6.04,
+   "near": 236,
+   "fast": 93,
+   "picks": [
+    {
+     "name": "Jiobp Oberoi Sky City HUB -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 22
+    },
+    {
+     "name": "Vitthal Kamat Charging Station",
+     "network": "Tata Power",
+     "kw": 180,
+     "at": 84
+    },
+    {
+     "name": "Hotel Bhilad Gate",
+     "network": "Adani Total Energies",
+     "kw": 360,
+     "at": 148
+    },
+    {
+     "name": "Hold On Food Court",
+     "network": "Mobilane",
+     "kw": 80,
+     "at": 206
+    },
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Nr KIM char Rasta, Palod",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 292
+    },
+    {
+     "name": "Bhole Bhandari Petroleum Ankleshwar",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 319
+    },
+    {
+     "name": "Statiq Gallops Food Court BMW HPC Station",
+     "network": "Statiq",
+     "kw": 70,
+     "at": 431
+    },
+    {
+     "name": "IOCL Makwa Charging Station",
+     "network": "Tata Power",
+     "kw": 120,
+     "at": 471
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 51,
+     "stops": [
+      {
+       "name": "GLIDA Pariwar Restaurant & Banquet",
+       "network": "Glida",
+       "kw": 60,
+       "at": 196,
+       "off": 0,
+       "arrive": 21,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Nr KIM char Rasta, Palod",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 292,
+       "off": 2,
+       "arrive": 41,
+       "leave": 80
+      },
+      {
+       "name": "Statiq Gallops Food Court BMW HPC Station",
+       "network": "Statiq",
+       "kw": 70,
+       "at": 431,
+       "off": 0,
+       "arrive": 24,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 20,
+     "stops": [
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Nr KIM char Rasta, Palod",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 292,
+       "off": 2,
+       "arrive": 16,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Nashik",
+   "km": 167,
+   "hours": 2.02,
+   "near": 165,
+   "fast": 78,
+   "picks": [
+    {
+     "name": "BEM_Bhiwandi",
+     "network": "Blue Energy Motors",
+     "kw": 240,
+     "at": 48
+    },
+    {
+     "name": "La Luxuria Shahapur DC 80 kW",
+     "network": "EV Dock",
+     "kw": 200,
+     "at": 71
+    },
+    {
+     "name": "MH | Igatpuri | Food Hills",
+     "network": "ChargeZone",
+     "kw": 360,
+     "at": 125
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 33,
+     "stops": []
+    },
+    "350": {
+     "arrive": 52,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Shirdi",
+   "km": 242,
+   "hours": 2.9,
+   "near": 152,
+   "fast": 69,
+   "picks": [
+    {
+     "name": "BEM_Bhiwandi",
+     "network": "Blue Energy Motors",
+     "kw": 240,
+     "at": 48
+    },
+    {
+     "name": "La Luxuria Shahapur DC 80 kW",
+     "network": "EV Dock",
+     "kw": 200,
+     "at": 72
+    },
+    {
+     "name": "MH | Igatpuri | Food Hills",
+     "network": "ChargeZone",
+     "kw": 360,
+     "at": 125
+    },
+    {
+     "name": "Bhavesh Petroleum",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 189
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 31,
+     "stops": [
+      {
+       "name": "Hotel Food Plaza, Igatpuri",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 119,
+       "off": 0,
+       "arrive": 52,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 31,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Mahabaleshwar",
+   "km": 220,
+   "hours": 2.9,
+   "near": 129,
+   "fast": 47,
+   "picks": [
+    {
+     "name": "SHAHEED BAPURAO DHURGUDE AUTOWORK",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 12
+    },
+    {
+     "name": "Sony Petroleum",
+     "network": "HPCL eCharge",
+     "kw": 60,
+     "at": 107
+    },
+    {
+     "name": "Jiobp Hotel Anand Bhuvan Garal- TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 136
+    },
+    {
+     "name": "Hotel Rajmudra (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 179
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 62,
+     "stops": [
+      {
+       "name": "Jiobp Hotel Shelar Family Restaurant",
+       "network": "Jio-bp Pulse",
+       "kw": 90,
+       "at": 176,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 37,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Mumbai",
+   "to": "Lonavala",
+   "km": 82,
+   "hours": 1.18,
+   "near": 122,
+   "fast": 57,
+   "picks": [
+    {
+     "name": "Jiobp (Restricted) Mindspace, Juinagar",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 19
+    },
+    {
+     "name": "Shell Recharge Kholke Panvel",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 38
+    },
+    {
+     "name": "Khopoli_FAST CHARGER 180KW",
+     "network": "Amik Technologies",
+     "kw": 180,
+     "at": 63
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 67,
+     "stops": []
+    },
+    "350": {
+     "arrive": 76,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Pune",
+   "to": "Mahabaleshwar",
+   "km": 120,
+   "hours": 2.06,
+   "near": 36,
+   "fast": 15,
+   "picks": [
+    {
+     "name": "Jiobp Jiobp -Mobility Station, Kelwade Bhor",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 31
+    },
+    {
+     "name": "Rustams Strawberry Inn Panchgani Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 107
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 52,
+     "stops": []
+    },
+    "350": {
+     "arrive": 66,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Pune",
+   "to": "Panaji",
+   "km": 473,
+   "hours": 5.94,
+   "near": 75,
+   "fast": 37,
+   "picks": [
+    {
+     "name": "Shell Recharge Uruli 2",
+     "network": "Shell Recharge",
+     "kw": 120,
+     "at": 16
+    },
+    {
+     "name": "SHIVSHAMBHU-AC / SHIVSHAMBHU04",
+     "network": "Amik Technologies",
+     "kw": 60,
+     "at": 90
+    },
+    {
+     "name": "Balaji Automobiles Dahiwadi",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 143
+    },
+    {
+     "name": "M/s.KADAM FUELS",
+     "network": "eDrive BPCL",
+     "kw": 30,
+     "at": 227
+    },
+    {
+     "name": "Miraj | Archana Green Energy",
+     "network": "Zeon Charging",
+     "kw": 60,
+     "at": 246
+    },
+    {
+     "name": "Jiobp Hotel Prarthana Gadhinglaj",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 339
+    },
+    {
+     "name": "Hotel Paradise Ajara Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 357
+    },
+    {
+     "name": "2022470-OM DATTA CHILE",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 434
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 34,
+     "stops": [
+      {
+       "name": "SHIVSHAMBHU-AC / SHIVSHAMBHU04",
+       "network": "Amik Technologies",
+       "kw": 60,
+       "at": 90,
+       "off": 0,
+       "arrive": 64,
+       "leave": 80
+      },
+      {
+       "name": "Miraj | Archana Green Energy",
+       "network": "Zeon Charging",
+       "kw": 60,
+       "at": 246,
+       "off": 3,
+       "arrive": 16,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Paradise Ajara Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 357,
+       "off": 0,
+       "arrive": 34,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 74,
+     "stops": [
+      {
+       "name": "Miraj | Archana Green Energy",
+       "network": "Zeon Charging",
+       "kw": 60,
+       "at": 246,
+       "off": 3,
+       "arrive": 29,
+       "leave": 80
+      },
+      {
+       "name": "Varsuk EV Fast Charging",
+       "network": "Yocharge",
+       "kw": 60,
+       "at": 453,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Pune",
+   "to": "Shirdi",
+   "km": 200,
+   "hours": 2.49,
+   "near": 100,
+   "fast": 34,
+   "picks": [
+    {
+     "name": "Ranjangaon DC fast charger",
+     "network": "goEgo",
+     "kw": 180,
+     "at": 54
+    },
+    {
+     "name": "Hotel Albharwadi (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 88
+    },
+    {
+     "name": "2010273-SAI SHIVRAM PETROLEUM",
+     "network": "eDrive BPCL",
+     "kw": 30,
+     "at": 159
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 20,
+     "stops": []
+    },
+    "350": {
+     "arrive": 43,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Jaipur",
+   "km": 303,
+   "hours": 3.46,
+   "near": 176,
+   "fast": 91,
+   "picks": [
+    {
+     "name": "Jiobp RRTS NEW ASHOK NAGAR",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 13
+    },
+    {
+     "name": "IOCL DME 63 (WSA DEL-MUM Expressway)",
+     "network": "Tata Power",
+     "kw": 240,
+     "at": 114
+    },
+    {
+     "name": "Volttic LHS DME",
+     "network": "Volttic",
+     "kw": 60,
+     "at": 176
+    },
+    {
+     "name": "The Oberoi Rajvilas Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 291
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 29,
+     "stops": [
+      {
+       "name": "Volttic LHS DME",
+       "network": "Volttic",
+       "kw": 60,
+       "at": 176,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 28,
+     "stops": [
+      {
+       "name": "DME 69 KM WSA (DEL-MUM Expressway)",
+       "network": "Tata Power",
+       "kw": 240,
+       "at": 121,
+       "off": 0,
+       "arrive": 65,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Agra",
+   "km": 203,
+   "hours": 2.53,
+   "near": 170,
+   "fast": 71,
+   "picks": [
+    {
+     "name": "Jiobp BRPL Sukhdev Vihar Masihgarh, MCD",
+     "network": "Jio-bp Pulse",
+     "kw": 180,
+     "at": 12
+    },
+    {
+     "name": "GLIDA Hotel Royal King",
+     "network": "Glida",
+     "kw": 60,
+     "at": 96
+    },
+    {
+     "name": "Taj Vivanta, Vrindavan",
+     "network": "Tata Power",
+     "kw": 120,
+     "at": 138
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 19,
+     "stops": []
+    },
+    "350": {
+     "arrive": 42,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Chandigarh",
+   "km": 266,
+   "hours": 3.29,
+   "near": 240,
+   "fast": 111,
+   "picks": [
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Sonipat",
+     "network": "Jio-bp Pulse",
+     "kw": 90,
+     "at": 60
+    },
+    {
+     "name": "Neelkanth Star (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 67
+    },
+    {
+     "name": "HR | Karnal | Karnal Haveli",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 149
+    },
+    {
+     "name": "Amaanat Dhaba - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 200
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 32,
+     "stops": [
+      {
+       "name": "Electriva Karnal - Jhilmil Vaishno Dhaba",
+       "network": "Electriva",
+       "kw": 60,
+       "at": 147,
+       "off": 0,
+       "arrive": 41,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 24,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Manali",
+   "km": 536,
+   "hours": 7.16,
+   "near": 266,
+   "fast": 123,
+   "picks": [
+    {
+     "name": "Neelkanth Star (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 67
+    },
+    {
+     "name": "Mannat Haveli Murthal (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 69
+    },
+    {
+     "name": "HR | Karnal | Karnal Haveli",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 149
+    },
+    {
+     "name": "Paras Downtown - ChargeJet",
+     "network": "Chargejet",
+     "kw": 120,
+     "at": 255
+    },
+    {
+     "name": "Statiq x TATA.ev Bhure Da Dhaba Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 322
+    },
+    {
+     "name": "Madhu trading",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 345
+    },
+    {
+     "name": "E-Fill Electric Hotel Food Mania",
+     "network": "E-Fill Electric",
+     "kw": 30,
+     "at": 413
+    },
+    {
+     "name": "Jiobp RTDC Kullu Bus Parking",
+     "network": "Jio-bp Pulse",
+     "kw": 90,
+     "at": 495
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 26,
+     "stops": [
+      {
+       "name": "Dhaba Dharam Vaishno, Kohand-Gharaunda",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 116,
+       "off": 0,
+       "arrive": 53,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Metro Cash & Carry - Chandigarh",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 253,
+       "off": 0,
+       "arrive": 25,
+       "leave": 80
+      },
+      {
+       "name": "Statiq Suket Cafe Station",
+       "network": "Statiq",
+       "kw": 30,
+       "at": 401,
+       "off": 0,
+       "arrive": 21,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 19,
+     "stops": [
+      {
+       "name": "Electriva Karnal - Jhilmil Vaishno Dhaba",
+       "network": "Electriva",
+       "kw": 60,
+       "at": 147,
+       "off": 0,
+       "arrive": 58,
+       "leave": 80
+      },
+      {
+       "name": "-TOOR'S HP CENTRE",
+       "network": "HPCL eCharge",
+       "kw": 60,
+       "at": 323,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Shimla",
+   "km": 373,
+   "hours": 4.6,
+   "near": 220,
+   "fast": 89,
+   "picks": [
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Sonipat",
+     "network": "Jio-bp Pulse",
+     "kw": 90,
+     "at": 60
+    },
+    {
+     "name": "Neelkanth Star (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 67
+    },
+    {
+     "name": "HR | Karnal | Karnal Haveli",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 149
+    },
+    {
+     "name": "Amaanat Dhaba - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 199
+    },
+    {
+     "name": "Inox Mall NH-22 - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 278
+    },
+    {
+     "name": "Haveli Solan | Centre Prime Mall - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 332
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 42,
+     "stops": [
+      {
+       "name": "Electriva Karnal - Jhilmil Vaishno Dhaba",
+       "network": "Electriva",
+       "kw": 60,
+       "at": 147,
+       "off": 0,
+       "arrive": 41,
+       "leave": 80
+      },
+      {
+       "name": "Inox Mall NH-22 - ChargeJet",
+       "network": "Chargejet",
+       "kw": 160,
+       "at": 278,
+       "off": 0,
+       "arrive": 28,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 24,
+     "stops": [
+      {
+       "name": "Kacie Charging Station- Sukhan Kurukshetra",
+       "network": "goEgo",
+       "kw": 60,
+       "at": 179,
+       "off": 0,
+       "arrive": 49,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Rishikesh",
+   "km": 247,
+   "hours": 3.28,
+   "near": 97,
+   "fast": 32,
+   "picks": [
+    {
+     "name": "Maidens Hotel Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 11
+    },
+    {
+     "name": "M/s. LALITHA FUEL POINT",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 118
+    },
+    {
+     "name": "Jiobp Gange Murthal Dhaba, Muzaffarnagar",
+     "network": "Jio-bp Pulse",
+     "kw": 360,
+     "at": 151
+    },
+    {
+     "name": "Jiobp The Fern Residency, Haridwar",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 229
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 41,
+     "stops": [
+      {
+       "name": "Jiobp Gange Murthal Dhaba, Muzaffarnagar",
+       "network": "Jio-bp Pulse",
+       "kw": 360,
+       "at": 151,
+       "off": 0,
+       "arrive": 40,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 29,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Dehradun",
+   "km": 226,
+   "hours": 3.2,
+   "near": 85,
+   "fast": 31,
+   "picks": [
+    {
+     "name": "Maidens Hotel Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 11
+    },
+    {
+     "name": "Mukhiya Filling Centere",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 64
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 25,
+     "stops": [
+      {
+       "name": "Midway point Family Dhaba",
+       "network": "Ecoplug",
+       "kw": 60,
+       "at": 95,
+       "off": 7,
+       "arrive": 59,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 36,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Nainital",
+   "km": 274,
+   "hours": 4.47,
+   "near": 133,
+   "fast": 55,
+   "picks": [
+    {
+     "name": "Jiobp RRTS New Anand Vihar -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 360,
+     "at": 13
+    },
+    {
+     "name": "Hotel Highway King Hapur - ChargeJet",
+     "network": "Chargejet",
+     "kw": 240,
+     "at": 77
+    },
+    {
+     "name": "Pandit Ji Ka Shiva Dhaba (Jiwai)",
+     "network": "Ecoplug",
+     "kw": 240,
+     "at": 147
+    },
+    {
+     "name": "Shaheed Bishan singh fules",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 216
+    },
+    {
+     "name": "2014396-INDER HIGHWAY FUELS",
+     "network": "eDrive BPCL",
+     "kw": 30,
+     "at": 219
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 29,
+     "stops": [
+      {
+       "name": "Pandit Ji Ka Shiva Dhaba (Jiwai)",
+       "network": "Ecoplug",
+       "kw": 240,
+       "at": 147,
+       "off": 0,
+       "arrive": 41,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 22,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Lucknow",
+   "km": 487,
+   "hours": 5.62,
+   "near": 112,
+   "fast": 40,
+   "picks": [
+    {
+     "name": "Jiobp RRTS New Anand Vihar -  TATA.ev Megacharger",
+     "network": "Jio-bp Pulse",
+     "kw": 360,
+     "at": 13
+    },
+    {
+     "name": "Hotel Highway King Hapur - ChargeJet",
+     "network": "Chargejet",
+     "kw": 240,
+     "at": 77
+    },
+    {
+     "name": "Sri Ramlal Filling Station",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 385
+    },
+    {
+     "name": "M/s BALAJI FUELS",
+     "network": "eDrive BPCL",
+     "kw": 30,
+     "at": 475
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 36,
+     "stops": [
+      {
+       "name": "Shiva Dhaba (Jitendra Chaudhary)",
+       "network": "Ecoplug",
+       "kw": 120,
+       "at": 101,
+       "off": 14,
+       "arrive": 54,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Ujhani",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 217,
+       "off": 24,
+       "arrive": 18,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Malik Resorts",
+       "network": "Jio-bp Pulse",
+       "kw": 120,
+       "at": 298,
+       "off": 28,
+       "arrive": 27,
+       "leave": 80
+      },
+      {
+       "name": "Subedar Hotel and Restaurant",
+       "network": "Tata Power",
+       "kw": 120,
+       "at": 399,
+       "off": 23,
+       "arrive": 19,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 45,
+     "stops": [
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Ujhani",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 217,
+       "off": 24,
+       "arrive": 31,
+       "leave": 80
+      },
+      {
+       "name": "Subedar hp",
+       "network": "HPCL eCharge",
+       "kw": 60,
+       "at": 391,
+       "off": 26,
+       "arrive": 16,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Amritsar",
+   "km": 471,
+   "hours": 5.64,
+   "near": 268,
+   "fast": 121,
+   "picks": [
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Rai industrial Area",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 53
+    },
+    {
+     "name": "Neelkanth Star (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 67
+    },
+    {
+     "name": "HR | Karnal | Karnal Haveli",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 149
+    },
+    {
+     "name": "Mannat Kurukshetra (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 184
+    },
+    {
+     "name": "Statiq Celebration Bazar Charging Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 285
+    },
+    {
+     "name": "PB | Sahnewal | Red Mango - The Grand Pearl",
+     "network": "ChargeZone",
+     "kw": 120,
+     "at": 313
+    },
+    {
+     "name": "Statiq x TATA.ev Haveli Jalandhar Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 380
+    },
+    {
+     "name": "Jiobp Mobility Station, Amritsar",
+     "network": "Jio-bp Pulse",
+     "kw": 320,
+     "at": 460
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 17,
+     "stops": [
+      {
+       "name": "Mannat Sitara (Charge_IN_by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 168,
+       "off": 0,
+       "arrive": 33,
+       "leave": 80
+      },
+      {
+       "name": "PB | Sahnewal | Red Mango - The Grand Pearl",
+       "network": "ChargeZone",
+       "kw": 120,
+       "at": 313,
+       "off": 0,
+       "arrive": 22,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 19,
+     "stops": [
+      {
+       "name": "Jiobp Indo American Diner (Highway Food Express)",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 258,
+       "off": 0,
+       "arrive": 26,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Udaipur",
+   "km": 679,
+   "hours": 8.19,
+   "near": 213,
+   "fast": 99,
+   "picks": [
+    {
+     "name": "Jiobp RRTS NEW ASHOK NAGAR",
+     "network": "Jio-bp Pulse",
+     "kw": 240,
+     "at": 13
+    },
+    {
+     "name": "IOCL DME 63 (WSA DEL-MUM Expressway)",
+     "network": "Tata Power",
+     "kw": 240,
+     "at": 114
+    },
+    {
+     "name": "Volttic LHS DME",
+     "network": "Volttic",
+     "kw": 60,
+     "at": 176
+    },
+    {
+     "name": "Balaji Hotel - ChargeJet",
+     "network": "Chargejet",
+     "kw": 120,
+     "at": 312
+    },
+    {
+     "name": "RJ | Jaipur | Go ElectriQ - 7",
+     "network": "ChargeZone",
+     "kw": 180,
+     "at": 353
+    },
+    {
+     "name": "Shakti boring company",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 480
+    },
+    {
+     "name": "Garh Katar Heritage Resort",
+     "network": "Yocharge",
+     "kw": 60,
+     "at": 535
+    },
+    {
+     "name": "Shiv Shakti Hotel - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 627
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "Volttic LHS DME",
+       "network": "Volttic",
+       "kw": 60,
+       "at": 176,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      },
+      {
+       "name": "RJ | Kothun | Mannat Restaurant",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 311,
+       "off": 2,
+       "arrive": 25,
+       "leave": 80
+      },
+      {
+       "name": "Loni Food Court (Charge_IN by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 412,
+       "off": 0,
+       "arrive": 39,
+       "leave": 80
+      },
+      {
+       "name": "Garh Katar Heritage Resort",
+       "network": "Yocharge",
+       "kw": 60,
+       "at": 536,
+       "off": 4,
+       "arrive": 29,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 65,
+     "stops": [
+      {
+       "name": "RJ | Jaipur | Go ElectriQ - 10",
+       "network": "ChargeZone",
+       "kw": 180,
+       "at": 222,
+       "off": 5,
+       "arrive": 35,
+       "leave": 80
+      },
+      {
+       "name": "Loni Food Court (Charge_IN by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 412,
+       "off": 0,
+       "arrive": 24,
+       "leave": 80
+      },
+      {
+       "name": "Shiv Shakti Hotel - ChargeJet",
+       "network": "Chargejet",
+       "kw": 160,
+       "at": 627,
+       "off": 0,
+       "arrive": 19,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Delhi",
+   "to": "Mumbai",
+   "km": 1330,
+   "hours": 14.99,
+   "near": 379,
+   "fast": 168,
+   "picks": [
+    {
+     "name": "IOCL DME 63 (WSA DEL-MUM Expressway)",
+     "network": "Tata Power",
+     "kw": 240,
+     "at": 114
+    },
+    {
+     "name": "Jiobp Jio-bp Mobility Station, DLK-l1",
+     "network": "Jio-bp Pulse",
+     "kw": 90,
+     "at": 298
+    },
+    {
+     "name": "Ishyu Highway Rasoi - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 469
+    },
+    {
+     "name": "Volttic Delhi Mumbai Expressway LHS Garoth",
+     "network": "Volttic",
+     "kw": 60,
+     "at": 539
+    },
+    {
+     "name": "Babji petroleum",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 796
+    },
+    {
+     "name": "Jiobp Orchid Hotel Godhra",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 840
+    },
+    {
+     "name": "Hold On Food Court",
+     "network": "Mobilane",
+     "kw": 80,
+     "at": 1123
+    },
+    {
+     "name": "Hotel Bhilad Gate",
+     "network": "Adani Total Energies",
+     "kw": 360,
+     "at": 1182
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "Volttic LHS DME",
+       "network": "Volttic",
+       "kw": 60,
+       "at": 176,
+       "off": 0,
+       "arrive": 30,
+       "leave": 80
+      },
+      {
+       "name": "Delhi - Mumbai Expressway 274Km LHS",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 325,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      },
+      {
+       "name": "Ishyu Restaurant Jetcharge",
+       "network": "eDrive BPCL",
+       "kw": 120,
+       "at": 470,
+       "off": 1,
+       "arrive": 22,
+       "leave": 80
+      },
+      {
+       "name": "Volttic Delhi Mumbai Expressway LHS Garoth",
+       "network": "Volttic",
+       "kw": 60,
+       "at": 539,
+       "off": 0,
+       "arrive": 52,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Bharat Palace Restaurant & Resort",
+       "network": "Ecoplug",
+       "kw": 80,
+       "at": 630,
+       "off": 10,
+       "arrive": 39,
+       "leave": 80
+      },
+      {
+       "name": "Om Hotel Restaurant Charging Station",
+       "network": "Tata Power",
+       "kw": 30,
+       "at": 732,
+       "off": 7,
+       "arrive": 32,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Orchid Hotel Godhra",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 840,
+       "off": 1,
+       "arrive": 34,
+       "leave": 80
+      },
+      {
+       "name": "IOCL Poicha Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 911,
+       "off": 1,
+       "arrive": 51,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Nr KIM char Rasta, Palod",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 1037,
+       "off": 2,
+       "arrive": 29,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Grand Haveli",
+       "network": "Mobilane",
+       "kw": 80,
+       "at": 1181,
+       "off": 0,
+       "arrive": 21,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "DME Bonli Jio BP LHS",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 296,
+       "off": 0,
+       "arrive": 15,
+       "leave": 80
+      },
+      {
+       "name": "Ishyu Restaurant Jetcharge",
+       "network": "eDrive BPCL",
+       "kw": 120,
+       "at": 470,
+       "off": 1,
+       "arrive": 30,
+       "leave": 80
+      },
+      {
+       "name": "Hotel Bharat Palace Restaurant & Resort",
+       "network": "Ecoplug",
+       "kw": 80,
+       "at": 630,
+       "off": 10,
+       "arrive": 31,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Orchid Hotel Godhra",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 840,
+       "off": 1,
+       "arrive": 17,
+       "leave": 80
+      },
+      {
+       "name": "IOCL Poicha Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 911,
+       "off": 1,
+       "arrive": 59,
+       "leave": 80
+      },
+      {
+       "name": "Hold On Food Court",
+       "network": "Mobilane",
+       "kw": 80,
+       "at": 1123,
+       "off": 0,
+       "arrive": 19,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Chandigarh",
+   "to": "Manali",
+   "km": 274,
+   "hours": 4.02,
+   "near": 69,
+   "fast": 40,
+   "picks": [
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Rupnagar",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 51
+    },
+    {
+     "name": "Statiq x TATA.ev Bhure Da Dhaba Station",
+     "network": "Statiq",
+     "kw": 120,
+     "at": 60
+    },
+    {
+     "name": "Statiq Suket Cafe Station",
+     "network": "Statiq",
+     "kw": 30,
+     "at": 140
+    },
+    {
+     "name": "Jiobp RTDC Kullu Bus Parking",
+     "network": "Jio-bp Pulse",
+     "kw": 90,
+     "at": 233
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 26,
+     "stops": [
+      {
+       "name": "Statiq Suket Cafe Station",
+       "network": "Statiq",
+       "kw": 30,
+       "at": 140,
+       "off": 0,
+       "arrive": 44,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 22,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Chandigarh",
+   "to": "Shimla",
+   "km": 113,
+   "hours": 1.55,
+   "near": 63,
+   "fast": 36,
+   "picks": [
+    {
+     "name": "Inox Mall NH-22 - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 17
+    },
+    {
+     "name": "Haveli Solan | Centre Prime Mall - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 71
+    },
+    {
+     "name": "Jiobp TFS Wakhnaghat 1",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 92
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 55,
+     "stops": []
+    },
+    "350": {
+     "arrive": 68,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Jaipur",
+   "to": "Udaipur",
+   "km": 394,
+   "hours": 4.83,
+   "near": 144,
+   "fast": 76,
+   "picks": [
+    {
+     "name": "RJ | Dudu | Hotel Quality India",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 51
+    },
+    {
+     "name": "Annapurna Kumawat Restaurant",
+     "network": "Yocharge",
+     "kw": 120,
+     "at": 64
+    },
+    {
+     "name": "2001915-KHALSA FILLING STATION",
+     "network": "eDrive BPCL",
+     "kw": 60,
+     "at": 135
+    },
+    {
+     "name": "RJ | Beawar | Go ElectriQ - Natraj Hotel",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 179
+    },
+    {
+     "name": "RJ | Nabri | Mewar Resort",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 261
+    },
+    {
+     "name": "GLIDA HPCL Charbhuja",
+     "network": "Glida",
+     "kw": 60,
+     "at": 307
+    },
+    {
+     "name": "Shiv Shakti Hotel - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 343
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 27,
+     "stops": [
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Beawar Ajmer Road",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 173,
+       "off": 0,
+       "arrive": 31,
+       "leave": 80
+      },
+      {
+       "name": "RJ | Nabri | Mewar Resort",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 261,
+       "off": 0,
+       "arrive": 45,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 17,
+     "stops": [
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Beawar Ajmer Road",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 173,
+       "off": 0,
+       "arrive": 51,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Jaipur",
+   "to": "Jaisalmer",
+   "km": 612,
+   "hours": 7.44,
+   "near": 133,
+   "fast": 70,
+   "picks": [
+    {
+     "name": "RJ | Dudu | Hotel Quality India",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 51
+    },
+    {
+     "name": "ShreeJeeEv-Shree Karni Palace Resort",
+     "network": "Yocharge",
+     "kw": 80,
+     "at": 96
+    },
+    {
+     "name": "RJ | Beawar | Go ElectriQ - Natraj Hotel",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 179
+    },
+    {
+     "name": "Veadanshi filling station",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 230
+    },
+    {
+     "name": "RJ | Jodhpur | Go ElectriQ - 15",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 326
+    },
+    {
+     "name": "Marudhara Restaurant (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 421
+    },
+    {
+     "name": "Pokaran Desert Resort Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 505
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 18,
+     "stops": [
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Beawar Ajmer Road",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 173,
+       "off": 0,
+       "arrive": 31,
+       "leave": 80
+      },
+      {
+       "name": "RJ | Jodhpur | Go ElectriQ - 15",
+       "network": "ChargeZone",
+       "kw": 240,
+       "at": 326,
+       "off": 1,
+       "arrive": 18,
+       "leave": 80
+      },
+      {
+       "name": "Thar Oasis Resort",
+       "network": "Xobolt",
+       "kw": 60,
+       "at": 457,
+       "off": 2,
+       "arrive": 27,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 25,
+     "stops": [
+      {
+       "name": "Chaashni Veg Restaurant",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 204,
+       "off": 0,
+       "arrive": 42,
+       "leave": 80
+      },
+      {
+       "name": "Marudhara Restaurant (Charge_IN by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 421,
+       "off": 0,
+       "arrive": 18,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Ahmedabad",
+   "to": "Udaipur",
+   "km": 253,
+   "hours": 3.09,
+   "near": 111,
+   "fast": 51,
+   "picks": [
+    {
+     "name": "Hotel Swastik - ChargeJet",
+     "network": "Chargejet",
+     "kw": 160,
+     "at": 30
+    },
+    {
+     "name": "GJ | Aravali | Shamaliya Food Court",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 116
+    },
+    {
+     "name": "RJ | Kherwara Chhaoni | Hotel Atithi",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 167
+    },
+    {
+     "name": "Charan Kamal Family Restaurant",
+     "network": "Mobilane",
+     "kw": 80,
+     "at": 237
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 26,
+     "stops": [
+      {
+       "name": "Krishna Food Court",
+       "network": "Xobolt",
+       "kw": 120,
+       "at": 117,
+       "off": 0,
+       "arrive": 53,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 28,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Ahmedabad",
+   "to": "Mount Abu",
+   "km": 226,
+   "hours": 3.08,
+   "near": 91,
+   "fast": 34,
+   "picks": [
+    {
+     "name": "Hotel Tranquil (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 49
+    },
+    {
+     "name": "GJ | Unjha | Hotel Unava Gate (Private)",
+     "network": "ChargeZone",
+     "kw": 240,
+     "at": 97
+    },
+    {
+     "name": "Halleys Kia Palanpur",
+     "network": "Tata Power",
+     "kw": 90,
+     "at": 147
+    },
+    {
+     "name": "RJ | Abu Road | Badola Hyundai",
+     "network": "ChargeZone",
+     "kw": 60,
+     "at": 195
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 42,
+     "stops": [
+      {
+       "name": "GJ | Palanpur | Hotel Mezban Restaurant & Banquets",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 132,
+       "off": 0,
+       "arrive": 47,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 35,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Lucknow",
+   "to": "Varanasi",
+   "km": 294,
+   "hours": 3.6,
+   "near": 50,
+   "fast": 24,
+   "picks": [
+    {
+     "name": "Sainik Dhaba",
+     "network": "Adani Total Energies",
+     "kw": 60,
+     "at": 30
+    },
+    {
+     "name": "AGS Hyundai",
+     "network": "Adani Total Energies",
+     "kw": 60,
+     "at": 79
+    },
+    {
+     "name": "Jiobp Motel 56",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 145
+    },
+    {
+     "name": "Ramayanam Restaurant (Charge_iN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 199
+    },
+    {
+     "name": "Guru Krupa Restauarant (Charge_IN by Mahindra)",
+     "network": "Charge IN by Mahindra",
+     "kw": 180,
+     "at": 260
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 42,
+     "stops": [
+      {
+       "name": "Ramayanam Restaurant (Charge_iN by Mahindra)",
+       "network": "Charge IN by Mahindra",
+       "kw": 180,
+       "at": 199,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 16,
+     "stops": []
+    }
+   }
+  },
+  {
+   "from": "Kolkata",
+   "to": "Puri",
+   "km": 497,
+   "hours": 6.16,
+   "near": 111,
+   "fast": 35,
+   "picks": [
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Howrah TS",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 47
+    },
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Kharagpur",
+     "network": "Jio-bp Pulse",
+     "kw": 90,
+     "at": 104
+    },
+    {
+     "name": "WB | Narayangarh | Om Hotel & Restaurant",
+     "network": "ChargeZone",
+     "kw": 120,
+     "at": 149
+    },
+    {
+     "name": "Jiobp Hotel Maa Handisala",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 226
+    },
+    {
+     "name": "Jiobp Modern Hotel & Restaurant, Odisha",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 273
+    },
+    {
+     "name": "Jiobp Mobility Station, Chandikhol",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 370
+    },
+    {
+     "name": "Jiobp Citroen Empreo Showroom",
+     "network": "Jio-bp Pulse",
+     "kw": 60,
+     "at": 425
+    },
+    {
+     "name": "PLUG IN BBSR  Bypass Road (Pandra Square )Ev Charging HUB",
+     "network": "Yocharge",
+     "kw": 120,
+     "at": 435
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 21,
+     "stops": [
+      {
+       "name": "Jiobp Manju Plaza",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 192,
+       "off": 0,
+       "arrive": 23,
+       "leave": 80
+      },
+      {
+       "name": "OD | Soti | Shanti Family Restaurant",
+       "network": "ChargeZone",
+       "kw": 60,
+       "at": 349,
+       "off": 0,
+       "arrive": 17,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 16,
+     "stops": [
+      {
+       "name": "Jiobp Modern Hotel & Restaurant, Odisha",
+       "network": "Jio-bp Pulse",
+       "kw": 60,
+       "at": 273,
+       "off": 0,
+       "arrive": 22,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Kolkata",
+   "to": "Darjeeling",
+   "km": 638,
+   "hours": 8.37,
+   "near": 75,
+   "fast": 14,
+   "picks": [
+    {
+     "name": "IOCL Dwaraka Service Rajbari DumDum Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 11
+    },
+    {
+     "name": "Hotel Nilachal Nadia Charging Station",
+     "network": "Tata Power",
+     "kw": 60,
+     "at": 116
+    },
+    {
+     "name": "Lucky Hotel & Guest house",
+     "network": "Adani Total Energies",
+     "kw": 60,
+     "at": 228
+    },
+    {
+     "name": "Swapna Lodge and Hotel Ahiran Charging Station",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 254
+    },
+    {
+     "name": "Hotel Megha cum restaurant",
+     "network": "Adani Total Energies",
+     "kw": 60,
+     "at": 339
+    },
+    {
+     "name": "Star point hatwar",
+     "network": "HPCL eCharge",
+     "kw": 30,
+     "at": 468
+    },
+    {
+     "name": "Jiobp Jio-bp Mobility Station, Siliguri -TS",
+     "network": "Jio-bp Pulse",
+     "kw": 120,
+     "at": 544
+    },
+    {
+     "name": "Atithi Restaurant Charging Station",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 591
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 41,
+     "stops": [
+      {
+       "name": "Hotel Nilachal Nadia Charging Station",
+       "network": "Tata Power",
+       "kw": 60,
+       "at": 116,
+       "off": 0,
+       "arrive": 53,
+       "leave": 80
+      },
+      {
+       "name": "Lucky Hotel & Guest house",
+       "network": "Adani Total Energies",
+       "kw": 60,
+       "at": 228,
+       "off": 0,
+       "arrive": 35,
+       "leave": 80
+      },
+      {
+       "name": "Eureka Hotel & Restaurant",
+       "network": "Adani Total Energies",
+       "kw": 60,
+       "at": 378,
+       "off": 0,
+       "arrive": 20,
+       "leave": 80
+      },
+      {
+       "name": "ANANDREKHA EAST WEST CORRIDOR SERVICE",
+       "network": "HPCL eCharge",
+       "kw": 30,
+       "at": 540,
+       "off": 0,
+       "arrive": 15,
+       "leave": 80
+      }
+     ]
+    },
+    "350": {
+     "arrive": 53,
+     "stops": [
+      {
+       "name": "Lucky Hotel & Guest house",
+       "network": "Adani Total Energies",
+       "kw": 60,
+       "at": 228,
+       "off": 0,
+       "arrive": 35,
+       "leave": 80
+      },
+      {
+       "name": "Eureka Hotel & Restaurant",
+       "network": "Adani Total Energies",
+       "kw": 60,
+       "at": 378,
+       "off": 0,
+       "arrive": 37,
+       "leave": 80
+      },
+      {
+       "name": "Jiobp Jio-bp Mobility Station, Siliguri -TS",
+       "network": "Jio-bp Pulse",
+       "kw": 120,
+       "at": 544,
+       "off": 0,
+       "arrive": 33,
+       "leave": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from": "Guwahati",
+   "to": "Shillong",
+   "km": 98,
+   "hours": 1.22,
+   "near": 17,
+   "fast": 1,
+   "picks": [
+    {
+     "name": "Taj Vivanta Guwahati",
+     "network": "Tata Power",
+     "kw": 30,
+     "at": 10
+    }
+   ],
+   "plans": {
+    "250": {
+     "arrive": 61,
+     "stops": []
+    },
+    "350": {
+     "arrive": 72,
+     "stops": []
+    }
+   }
+  }
+ ]
+}
