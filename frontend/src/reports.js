@@ -1,4 +1,4 @@
-import { BUSY_FOR, LATE, WEEK, verdict } from './summary.js'
+import { BUSY_FOR, LATE, WEEK, verdict } from '../../shared/summary.js'
 import * as visits from './visits.js'
 
 const KEY = 'ev-reports', DEVICE = 'ev-device', OUTBOX = 'ev-outbox'

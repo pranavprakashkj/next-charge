@@ -10,10 +10,11 @@ import * as checkin from './checkin.js'
 import * as visits from './visits.js'
 import { netNames, waysOut } from './options.js'
 import { KINDS, around, kindName } from './amenities.js'
-import { CARS, MAKES, findCar } from './cars.js'
+import { CARS, MAKES, findCar } from '../../shared/cars.js'
 import { PLUGS, forTrip, isCar, plugName, plugText, tripPlugs } from './plugs.js'
 import { spotAt } from './spot.js'
 import { LEAST, lookup } from './lookup.js'
+import * as review from './review.js'
 import { dropdown } from './select.js'
 import { mapsLinks } from './gmaps.js'
 import { SETUP_MIN, totalHours } from './charging.js'
@@ -215,11 +216,13 @@ async function planScreen(from, dest = null) {
         <label>Highway range on a full charge<output id="rangeOut"></output><input id="range" type="range" min="120" max="600" step="10" value="${car.range}"></label>
         <p class="hint" id="rangeHint"></p>
         <label>Battery when you leave<output id="startOut"></output><input id="start" type="range" min="20" max="100" step="5" value="${car.start}"></label>
+        <label>Arrive with at least<output id="leastOut"></output><input id="least" type="range" min="10" max="50" step="5" value="${car.reserve}"></label>
+        <p class="hint" id="leastHint"></p>
         <button class="primary">Plan trip</button></div>
       </form>
       <div id="result" aria-live="polite"></div>
       <div id="closest" hidden></div>
-      <p class="credit">Chargers from the <a href="https://ev.reclaim.city" target="_blank" rel="noopener">EV Charge India dataset</a>, including © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), and <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), merged<span id="asof"></span>. <a href="/chargers.json" download>Download our merged list</a> (ODbL). Towns from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), sights from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Place search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>. Places near chargers from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL). Routes by OSRM.</p>
+      <p class="credit">Chargers from the <a href="https://ev.reclaim.city" target="_blank" rel="noopener">EV Charge India dataset</a>, including © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), and <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), merged<span id="asof"></span>. <a href="/chargers.json" download>Download our merged list</a> (ODbL). Towns from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), sights from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Place search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>. Places near chargers from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL). Routes by OSRM. <a href="/privacy/">Privacy</a></p>
     </section>
     <section class="mapwrap" aria-label="Map of chargers"><div id="map"></div>
       <button id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Filters<span id="count" hidden></span></button>
@@ -237,6 +240,8 @@ async function planScreen(from, dest = null) {
       <div class="acts"><button type="button" class="link" id="clear">Clear all</button><button class="primary" id="done">Show chargers</button></div></form></dialog></main>`
   const $ = s => app.querySelector(s)
   const labels = () => { car.range = +$('#range').value; car.start = +$('#start').value; $('#rangeOut').textContent = `${car.range} km`; $('#startOut').textContent = `${car.start}%`
+    car.reserve = +$('#least').value; $('#leastOut').textContent = `${car.reserve}%`
+    $('#leastHint').textContent = `At every charging stop and at your destination. ${car.reserve > CAR.reserve ? 'More to spare if a charger is busy or broken, but often more stops.' : car.reserve < CAR.reserve ? 'This leaves little to spare if a charger is busy or broken.' : 'Raise it for more to spare if a charger is busy or broken.'}`
     const m = car.model, own = m && car.range !== m.range
     $('#rangeHint').textContent = !m ? 'Use what your car really does on a highway, not the brochure figure.' : own ? `You set this. For this car we suggest ${m.range} km.` : `${m.tested ? 'Measured in a highway road test by Autocar India.' : 'Our estimate, based on Autocar India road tests.'} An older battery, speed or a full load means less, so adjust it if you know better.` }
   dropdown($('#model'), { label: 'Your car', value: car.model?.id ?? '', groups: [{ items: [{ value: '', text: 'Not listed, or skip' }] }, ...MAKES.map(m => ({ label: m, items: CARS.filter(c => c.make === m).map(c => ({ value: c.id, text: `${c.make} ${c.name}` })) }))],
@@ -325,8 +330,8 @@ async function planScreen(from, dest = null) {
   $('#clear').onclick = () => { setFilters({ kw: 0, nets: [], extras: [], plugs: [] }); $('#done').focus() }
   $('.at').onclick = checkin.find
   $('#change').onclick = () => { store.set('ev-city', null); const going = to ?? here.to; note({ from: null, to: null, route: '', station: '' }, true); cityScreen('', going) }
-  $('#range').oninput = $('#start').oninput = () => { labels(); if (trip) render() }
-  $('#range').onchange = $('#start').onchange = () => note({})
+  $('#range').oninput = $('#start').oninput = $('#least').oninput = () => { labels(); if (trip) render() }
+  $('#range').onchange = $('#start').onchange = $('#least').onchange = () => note({})
   // A new start redraws the screen around it. Where they're going stays, and the trip is planned again.
   const startFrom = p => {
     if (p.mine) tab.set(p); else remember(p)
@@ -444,7 +449,7 @@ async function load(from, to) {
     const pool = poolFor(filters), spares = sparesFor(filters), plans = choices.map(t => planTrip(t, pool, car, spares))
     trip = choices.find(t => slug(t.name) === here.route) ?? choices[quickest(choices, plans)]
     render(plans)
-    if (here.station && app.querySelector('#sheet').open) openCharger(here.station) // opened by a link before the trip was ready
+    if (here.station && app.querySelector('#sheet').open && !app.querySelector('#sheet form')) openCharger(here.station) // opened by a link before the trip was ready
     app.querySelector('#result').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   } catch (e) {
     console.error(e)
@@ -482,12 +487,21 @@ const sparesFor = f => (narrows(f) && !f.flex ? poolFor({ ...f, flex: true }) : 
 const chosen = f => `${[f.nets.length && esc(netNames(f.nets)), f.kw && `${f.kw} kW or faster`, tripPlugs(f.plugs)[0] !== 'c' && tripPlugs(f.plugs).map(plugName).join(' or ')].filter(Boolean).join(', ')} chargers${f.extras.length ? ` with ${f.extras.map(k => kindName(k).toLowerCase()).join(', ')} listed nearby` : ''}`.trim()
 
 // Fills in the ways out of a gap: another route, or a filter change. Runs just after the plan shows, so the sliders stay smooth.
+// Moves a slider for the driver, as if they had done it.
+const setSlider = (id, value) => { const s = app.querySelector(id); s.value = value; s.dispatchEvent(new Event('input')); s.dispatchEvent(new Event('change')) }
 function offerWaysOut(box, mapLink, ours) {
   clearTimeout(working)
   working = setTimeout(() => {
     if (!box.isConnected || !trip) return
     const pool = poolFor(filters), ways = choices.map((t, i) => ({ t, i })).filter(x => x.t !== trip).map(x => ({ ...x, p: planTrip(x.t, pool, car) })).filter(x => x.p.ok)
       .map(x => ({ label: x.t.name.startsWith('Via') ? `Go v${x.t.name.slice(1)} instead` : 'Take the other route instead', note: stopsText(x.p), go: () => { pick(x.i); toResult() } }))
+    // The smallest cut in what they want left at stops that gets them through.
+    for (let least = car.reserve - 5; least >= 10; least -= 5) {
+      const p = planTrip(trip, pool, { ...car, reserve: least })
+      if (!p.ok) continue
+      ways.push({ label: `Arrive with at least ${least}%`, note: `${stopsText(p)}${least < CAR.reserve ? '. Little to spare if a charger is busy or broken' : ''}`, go: () => { setSlider('#least', least); toResult() } })
+      break
+    }
     if (ours) {
       const count = new Map()
       for (const c of chargers) if (matches(c, { ...tripFilters(filters), nets: [] })) count.set(networkOf(c), (count.get(networkOf(c)) ?? 0) + 1)
@@ -537,7 +551,7 @@ function render(plans) {
       ${p.stops.map((s, i) => { const [k, t] = trust(s); return `<li class="stop">${stone(Math.round(s.at))}<div><h3><button class="link" data-id="${s.id}">${i + 1}. ${esc(s.name)}</button></h3>${s.pinned ? `<p class="mineStop">You chose this station. <button class="link" data-drop="${s.id}">Undo</button></p>` : ''}
         <p>Arrive with ${s.arrive}%, <b>charge for about ${time(s.minutes / 60)}</b> to reach ${s.leave}%</p><p>${plugText(s)}${s.off >= 1 ? `, about ${Math.round(s.off)} km off the route` : ''}</p>${s.side ? `<p>${s.side === 'near' ? 'On your side of the road' : 'Across the road, so you may need a U-turn'}</p>` : ''}${s.other ? `<p class="outside">Outside your filters${filters.nets.length && !filters.nets.includes(networkOf(s)) && s.network ? `: ${esc(networkOf(s))}` : ''}</p>` : ''}${around(s).map(x => `<p class="around">${esc(x)}</p>`).join('')}<p class="trust ${k}">${t}</p>${busy(s)}
         <p class="backup">${s.backup ? `Backup, about ${Math.max(1, Math.round(s.backup.away))} km away: <button class="link" data-id="${s.backup.id}">${esc(s.backup.name)}</button>${s.backup.other && !s.other ? '<span>Outside your filters</span>' : ''}` : 'No backup within reach'}</p></div></li>` }).join('')}
-      ${g ? `<li class="gap">${stone('?')}<div><h3>${ours ? 'No charger matching your filters in reach' : 'No known car charger in reach'}</h3><p>From km ${g.from}, you can drive about ${g.reach} km before dropping below ${car.reserve}%. ${ours ? 'No charger that matches lets you continue from there.' : 'Our data has no usable charger for you to continue from there. One may exist that isn’t listed.'}</p>
+      ${g ? `<li class="gap">${stone('?')}<div><h3>${ours ? 'No charger matching your filters in reach' : car.reserve > CAR.reserve ? `No charger you can reach with ${car.reserve}% left` : 'No known car charger in reach'}</h3><p>From km ${g.from}, you can drive about ${g.reach} km before dropping below ${car.reserve}%. ${ours ? 'No charger that matches lets you continue from there.' : car.reserve > CAR.reserve ? 'No listed charger is close enough to keep that much.' : 'Our data has no usable charger for you to continue from there. One may exist that isn’t listed.'}</p>
         <div class="ways" aria-live="polite"><p>Checking other options…</p></div></div></li>` : ''}
       <li>${stone(Math.round(trip.km))}<div><h3>${esc(trip.to.name)}</h3>${p.ok ? `<p>Arrive with about ${p.arrive}%</p>` : ''}</div></li>
     </ol>
@@ -577,7 +591,16 @@ function useStation(id, on = true) {
   note({ use: on ? trying(id).use : here.use.filter(x => x !== id), station: '' }, true)
   render()
 }
-function openCharger(id) {
+function reviewCharger(id) {
+  const c = byId.get(id)
+  if (!app.querySelector('#sheet')) { // the start screen has no charger details, so open the map there first
+    const home = store.get('ev-city')
+    begin({ name: c.name.slice(0, 60), lat: c.lat, lon: c.lon }, true)
+    if (home) store.set('ev-city', home) // this isn't where they start their trips
+  }
+  openCharger(id, true)
+}
+function openCharger(id, write = false) {
   if (!byId.has(id)) return note({ station: '' })
   const c = byId.get(id), d = app.querySelector('#sheet'), [k, t] = trust(c)
   // On a trip, any charger the car can reach can be chosen as a stop. If it is out of range, they can change the battery here.
@@ -589,14 +612,16 @@ function openCharger(id) {
   else if (trip) {
     test = trying(id)
     need = test.need
-    choose = !need ? '<p class="hint fit">This can’t be a stop on this trip. It’s too far from the route, or out of range even with a full battery.</p>'
+    choose = !need ? `<p class="hint fit">This can’t be a stop on this trip. It’s too far from the route, or out of range even with a full battery${car.reserve > CAR.reserve ? `, if you want to arrive with at least ${car.reserve}%` : ''}.</p>`
       : `${need > car.start ? `<div class="range"><p class="fit" id="reach" role="status"></p><label>Battery when you leave<output id="tryOut"></output><input id="try" type="range" min="20" max="100" step="5" value="${car.start}"></label></div>` : ''}<button type="button" class="primary use">Use this station</button>`
   }
   d.innerHTML = `${CLOSE}<h2>${esc(c.name)}</h2>
     <p>${plugText(c)}</p>${around(c).map(x => `<p>${esc(x)}</p>`).join('')}${c.network ? `<p>Network: ${esc(c.network)}</p>` : ''}${c.address ? `<p>${esc(c.address)}</p>` : ''}${c.cost ? `<p>Listed price: ${esc(c.cost)}</p>` : ''}${c.updated ? `<p>Listing updated ${c.updated}</p>` : ''}<p class="trust ${k}">${t}</p>${busy(c)}
     ${choose}<a class="${choose.includes('<button') ? 'second' : 'primary'} way" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}" target="_blank" rel="noopener">Get directions</a>${here.from && !(here.to?.lat === c.lat && here.to?.lon === c.lon) ? '<button type="button" class="second to">Plan a trip to here</button>' : ''}
     <h3>Been here? Tell us how it went</h3><div class="answers"></div>
-    <p class="hint" id="said" role="status">We check that you’re at the station. Your location is checked on your phone and never sent. We share your answer and the time, with a random ID instead of your name.</p>`
+    <p class="hint" id="said" role="status">We check that you’re at the station. Your location is checked on your phone and never sent. We share your answer and the time, with a random ID instead of your name.</p>
+    <section id="reviews" hidden></section>`
+  const written = review.mount(d.querySelector('#reviews'), c, { car: car.model?.id, open: write === true })
   const box = d.querySelector('.answers'), said = d.querySelector('#said')
   d.querySelector('.way').onclick = () => visits.headed(c.id, Date.now() + 30 * 6e4)
   const pin = d.querySelector('.use'), slide = d.querySelector('#try')
@@ -629,6 +654,8 @@ function openCharger(id) {
     said.classList.toggle('sent', r.shared)
     const [k2, t2] = trust(c), line = d.querySelector('.trust')
     line.className = `trust ${k2}`; line.textContent = t2
+    const more = r.shared && await written
+    if (more && said.isConnected && !d.querySelector('#reviews').hidden) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Add a written review'; b.onclick = () => { b.remove(); more.write() }; box.replaceChildren(b) }
   })
   d.onclick = e => { if (e.target === d || e.target.closest('.x')) { note({ station: '' }); d.close() } }
   d.onclose = () => { if (here.station) note({ station: '' }) }
@@ -668,5 +695,5 @@ addEventListener('popstate', show)
 show()
 const relist = () => { const q = app.querySelector('#q'); if (q) cityList(q.value) }
 sightsReady.then(relist)
-chargersReady().then(() => { relist(); checkin.setup(chargers, redraw) }).catch(e => console.error(e))
+chargersReady().then(() => { relist(); checkin.setup(chargers, redraw, id => reviewCharger(id)) }).catch(e => console.error(e))
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(console.error)

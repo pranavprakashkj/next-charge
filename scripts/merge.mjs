@@ -1,7 +1,7 @@
 // Turns the two open sources into one list of chargers with a known plug. See src/plugs.js for the plug letters.
-import { km } from '../src/geo.js'
-import { networkOf } from '../src/chargers.js'
-import { PLUGS, isCar, packPlugs } from '../src/plugs.js'
+import { km } from '../frontend/src/geo.js'
+import { networkOf } from '../frontend/src/chargers.js'
+import { PLUGS, isCar, packPlugs } from '../frontend/src/plugs.js'
 const inIndia = (lat, lon) => lat > 6 && lat < 37.5 && lon > 68 && lon < 97.5
 const OCM_PLUG = { 33: 'c', 25: '2', 1036: '2', 2: 'h', 1038: 'g', 1039: 'g', 1040: 'g', 16: 'i', 17: 'i', 34: 'i', 35: 'i', 4: 'i', 1041: 'i', 3: 'w', 1043: 'w', 1: '1' }
 const ECI_PLUG = { CCS2: 'c', Type2: '2', CHAdeMO: 'h', 'GB/T': 'g', 'Bharat DC-001': 'g', 'Bharat AC-001': 'i', 'IEC-60309': 'i', 'Industrial Socket': 'i', 'Blue Commando (2P+E)': 'i', 'Three Phase 5-Pin (AS/NZ 3123)': 'i', '3-pin/15A': 'w', 'Type M': 'w', Type6: '6', Type1: '1' }

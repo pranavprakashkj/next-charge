@@ -1,5 +1,5 @@
 // Works out what is around each charger.
-import { km } from '../src/geo.js'
+import { km } from '../frontend/src/geo.js'
 const OSM = { restaurant: 'r', fast_food: 'r', cafe: 'r', food_court: 'r', fuel: 'f', toilets: 't', rest_area: 's', services: 's', hotel: 'h', motel: 'h', mall: 'm' }
 const WITHIN = { r: 0.25, f: 0.08, t: 0.2, s: 0.3, h: 0.2, m: 0.15 } // km in a straight line
 // "Hotel" is often a restaurant in South India, so it only counts as a hotel, never as food.

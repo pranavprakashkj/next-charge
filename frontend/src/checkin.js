@@ -2,10 +2,11 @@
 import * as reports from './reports.js'
 import * as visits from './visits.js'
 import { locate } from './locate.js'
+import { available } from './review.js'
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const PROBLEMS = [['broken', 'It isn’t working'], ['missing', 'I couldn’t find it'], ['busy', 'It’s busy'], ['blocked', 'Another vehicle is blocking it']]
-let card = null, chargers = [], changed = () => {}, looking = false
+let card = null, chargers = [], changed = () => {}, review = () => {}, looking = false
 
 const close = () => { card?.remove(); card = null; document.body.classList.remove('has-ask') }
 function show(html, actions) {
@@ -50,7 +51,9 @@ function ask(c, title, exits) {
     const r = await reports.send(c, status, reason, { locate: false })
     changed()
     if (!card) return
-    show(`<p>${esc(r.message)}</p><div class="acts">${button('close', 'Close', 'link')}</div>`, { close })
+    const more = r.shared && await available()
+    if (!card) return
+    show(`<p>${esc(r.message)}</p><div class="acts">${more ? button('more', 'Add a review', 'go') : ''}${button('close', 'Close', 'link')}</div>`, { close, more: () => { close(); review(c.id) } })
   })
 }
 const checkedIn = c => { visits.checkIn(c.id); ask(c, `You’re checked in at ${esc(c.name)}. How is it?`, [['later', 'Ask me later']]) }
@@ -96,8 +99,8 @@ export async function find() {
   found.length ? here(found) : say(`We don’t have a charger listed within ${visits.NEAR_KM * 1000} m of you.`)
 }
 
-export function setup(list, onChange) {
-  chargers = list; changed = onChange
+export function setup(list, onChange, onReview) {
+  chargers = list; changed = onChange; review = onReview
   visits.tidy()
   const back = async () => { if (document.visibilityState === 'visible') { await reports.flush(); prompt() } }
   addEventListener('online', back)

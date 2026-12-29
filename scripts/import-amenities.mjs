@@ -3,10 +3,10 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { FIELDS, unpack } from '../src/chargers.js'
+import { FIELDS, unpack } from '../frontend/src/chargers.js'
 import { addAmenities, parse } from './amenities.mjs'
 
-const file = new URL('../public/chargers.json', import.meta.url), data = JSON.parse(readFileSync(file)), chargers = unpack(data), SIZE = 3
+const file = new URL('../shared/chargers.json', import.meta.url), data = JSON.parse(readFileSync(file)), chargers = unpack(data), SIZE = 3
 const dir = process.argv[2] ?? mkdtempSync(join(tmpdir(), 'amenities-')), wait = ms => new Promise(r => setTimeout(r, ms))
 mkdirSync(dir, { recursive: true })
 const wanted = [...new Set(chargers.map(c => `${Math.floor(c.lat / SIZE) * SIZE},${Math.floor(c.lon / SIZE) * SIZE}`))], left = wanted.filter(t => !existsSync(join(dir, `${t}.tsv`)))

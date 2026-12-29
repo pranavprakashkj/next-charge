@@ -17,7 +17,7 @@ const LEAVE = 60                  // for turning off the road at all (over 500 m
 const ACROSS = 80                 // for a charger across the road: 4 minutes was typical on the trips measured
 const U_TURN = 1.5                // km added on the way in, and again on the way out
 
-// Finds the fewest stops that never let the battery fall below `reserve` percent.
+// Finds the fewest stops that let the car reach each one, and the destination, with at least `reserve` percent.
 // route: { coords: [[lon, lat]], km }   car: { range, start, reserve }
 // Where chargers sit along a route doesn't change with the car or the filters, so it is worked out once per route.
 const known = new WeakMap()
