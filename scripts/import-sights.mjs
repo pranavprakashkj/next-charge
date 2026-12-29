@@ -1,8 +1,8 @@
 // Refreshes src/data/sights.json: famous places in India, from Wikidata (CC0), each with its other names and nearest town.
 // Run: npm run sights
 import { readFileSync, writeFileSync } from 'node:fs'
-import { km } from '../src/geo.js'
-import { CITIES, GETAWAYS, SPOTS } from '../src/places.js'
+import { km } from '../frontend/src/geo.js'
+import { CITIES, GETAWAYS, SPOTS } from '../frontend/src/places.js'
 
 // Wikidata's number for each kind, and the word we show.
 const GROUPS = [
@@ -30,7 +30,7 @@ while (ids.length) batches.push(ids.splice(0, 500))
 const found = (await each(batches, list => sparql(`SELECT ?i (SAMPLE(?n) AS ?name) (SAMPLE(?p) AS ?c) (SAMPLE(?l) AS ?s) (GROUP_CONCAT(DISTINCT ?a; separator="|") AS ?also) WHERE {
   VALUES ?i { ${list.map(x => `wd:${x}`).join(' ')} } ?i rdfs:label ?n; wdt:P625 ?p; wikibase:sitelinks ?l. FILTER(LANG(?n) = "en")
   FILTER NOT EXISTS { ?i wdt:P576 [] } FILTER NOT EXISTS { ?i wdt:P3999 [] } OPTIONAL { ?i skos:altLabel ?a. FILTER(LANG(?a) = "en") } } GROUP BY ?i`))).map(b => ({ b, kind: items.get(b.i.value) }))
-const towns = [...CITIES, ...GETAWAYS, ...SPOTS, ...JSON.parse(readFileSync(new URL('../src/data/places.json', import.meta.url))).places.map(([name, state, lat, lon]) => ({ name, state, lat, lon }))]
+const towns = [...CITIES, ...GETAWAYS, ...SPOTS, ...JSON.parse(readFileSync(new URL('../frontend/src/data/places.json', import.meta.url))).places.map(([name, state, lat, lon]) => ({ name, state, lat, lon }))]
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 // Thousands of these have a page written by a robot and nothing else, so they need to be better known.
 const COMMON = new Set(['Hill', 'Mountain', 'Reservoir', 'Mountain pass', 'Valley', 'Island'])
@@ -50,6 +50,6 @@ for (const { b, kind } of found) {
 }
 const all = [...seen.values()].sort((a, b) => b.known - a.known || (a.name < b.name ? -1 : 1))
 if (all.length < 3000) throw new Error(`Only ${all.length} places found, so the existing list was left unchanged.`)
-writeFileSync(new URL('../src/data/sights.json', import.meta.url), JSON.stringify({ sights: all.map(p => [p.name, p.kind, p.lat, p.lon, p.near, p.state, p.also.join(' | ')]) }))
+writeFileSync(new URL('../frontend/src/data/sights.json', import.meta.url), JSON.stringify({ sights: all.map(p => [p.name, p.kind, p.lat, p.lon, p.near, p.state, p.also.join(' | ')]) }))
 const n = {}; for (const p of all) n[p.kind] = (n[p.kind] ?? 0) + 1
 console.log(all.length, n)

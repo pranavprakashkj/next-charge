@@ -1,7 +1,8 @@
-import data from '../public/chargers.json'
+import data from '../../shared/chargers.json'
 import { route } from './geoapify.js'
 import { search } from './places.js'
-import { LATE, REASONS, WEEK, summarise } from '../src/summary.js'
+import { accounts } from './reviews.js'
+import { LATE, REASONS, WEEK, summarise } from '../../shared/summary.js'
 
 const chargers = new Set(data.chargers.map(c => c[data.fields.indexOf('id')]))
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -56,6 +57,10 @@ export default {
     if (pathname === '/api/route' && request.method === 'POST') {
       try { const [status, body] = await route(request, env); return json(body, status) } catch (e) { console.error(e.message); return json({ error: 'Routes are busy. Try again shortly.' }, 502) }
     }
+    try {
+      const got = await accounts(request, env, new URL(request.url), chargers)
+      if (got) { const r = json(got[1], got[0]); if (got[2]) r.headers.append('set-cookie', got[2]); return r }
+    } catch (e) { console.error(e); return json({ error: 'Something went wrong. Try again shortly.' }, 500) }
     if (pathname !== '/api/reports') {
       // People get the 404 page. Missing files and unknown API calls get a short answer.
       if (pathname.startsWith('/api/') || !(request.headers.get('accept') ?? '').includes('text/html')) return json({ error: 'Not found' }, 404)

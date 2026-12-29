@@ -5,8 +5,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { CITIES, GETAWAYS, SPOTS } from '../src/places.js'
-import { km } from '../src/geo.js'
+import { CITIES, GETAWAYS, SPOTS } from '../frontend/src/places.js'
+import { km } from '../frontend/src/geo.js'
 
 const STATES = {
   '01': 'Andaman and Nicobar', '02': 'Andhra Pradesh', '03': 'Assam', '05': 'Chandigarh', '07': 'Delhi', '09': 'Gujarat', 10: 'Haryana', 11: 'Himachal Pradesh', 12: 'Jammu and Kashmir', 13: 'Kerala',
@@ -35,6 +35,6 @@ try {
   const same = new Map(main.map(m => [m.name + m.state, 1]))
   for (const p of rows) same.set(p.name + p.state, (same.get(p.name + p.state) ?? 0) + 1)
   if (rows.length < 6000) throw new Error(`Only ${rows.length} towns found, so the existing list was left unchanged.`)
-  writeFileSync(new URL('../src/data/places.json', import.meta.url), JSON.stringify({ places: rows.map(p => [p.name, p.state, p.lat, p.lon, same.get(p.name + p.state) > 1 ? p.district : '', p.also.join(' ')]) }))
+  writeFileSync(new URL('../frontend/src/data/places.json', import.meta.url), JSON.stringify({ places: rows.map(p => [p.name, p.state, p.lat, p.lon, same.get(p.name + p.state) > 1 ? p.district : '', p.also.join(' ')]) }))
   console.log({ towns: rows.length })
 } finally { if (!given) rmSync(dir, { recursive: true, force: true }) }

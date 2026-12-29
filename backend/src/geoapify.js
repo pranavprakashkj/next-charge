@@ -1,5 +1,5 @@
 // Routes and place search from Geoapify (OpenStreetMap data). Needs the secret GEOAPIFY_KEY and GEOAPIFY set to "on".
-// While either is missing, the browser and worker/places.js use the free public servers instead.
+// While either is missing, the browser and places.js use the free public servers instead.
 import { STATE, clean, word } from './places.js'
 const API = 'https://api.geoapify.com/v1/'
 export const ready = env => env.GEOAPIFY === 'on' && !!env.GEOAPIFY_KEY

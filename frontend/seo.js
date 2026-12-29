@@ -14,13 +14,14 @@ export const SEO = {
   name: 'Next Charge',
   title: 'EV Charging Stations in India: Map and Trip Planner | Next Charge',
   description: 'Find EV fast charging stations near you and plan electric car trips across India, with charging stops chosen for your car’s range. Free, no sign-up.',
+  contact: '', // an email address people can write to about privacy. It is shown publicly on the privacy page.
   // Codes from Google Search Console and Bing Webmaster Tools, if you verify with a meta tag.
   googleCode: '',
   bingCode: '',
 }
 
 /* ---------- Facts, counted from the charger list so they stay true ---------- */
-const data = JSON.parse(readFileSync(new URL('./public/chargers.json', import.meta.url), 'utf8'))
+const data = JSON.parse(readFileSync(new URL('../shared/chargers.json', import.meta.url), 'utf8'))
 const everything = unpack(data), chargers = everything.filter(isCar), // pages count the CCS2 fast chargers
    n = x => x.toLocaleString('en-IN')
 const total = `more than ${n(Math.floor((chargers.length - 1) / 100) * 100)}`
@@ -40,7 +41,7 @@ export const FAQ = [
   ['Which charging networks are included?', `Stations from many networks, including ${biggest}. You don’t need to pick one network, but you can filter by it.`],
   ['Which cars does it work for?', 'Electric cars that fast charge with a CCS2 plug, which most electric cars sold in India use. The map also shows Type 2, CHAdeMO, GB/T, Bharat AC, wall socket and scooter chargers, with a filter for each plug.'],
   ['Does it show whether a charger is working right now?', 'There is no live status from the charging networks. Drivers can check in at a station and report whether it worked, and recent reports are used when planning trips. Always check the network’s own app before you rely on a stop.'],
-  ['Is it free, and do I need to install anything?', 'It’s free and there is no sign-up. It runs in your browser, and you can add it to your phone’s home screen.'],
+  ['Is it free, and do I need to install anything?', 'It’s free, and you don’t need to sign up to find chargers or plan trips. It runs in your browser, and you can add it to your phone’s home screen.'],
 ]
 
 /* ---------- Output ---------- */
@@ -48,6 +49,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const page = `${SEO.url}/`, image = `${SEO.url}/share.png`
 export const { cities: cityPages, trips: routePages, routes } = buildPages(chargers, esc, date)
 const PAGES = [...cityPages, ...routePages].map(p => ({ ...p, title: `${p.title} | ${SEO.name}` }))
+// What we keep about people. Change this whenever that changes.
+const PRIVACY = { path: 'privacy/', crumb: 'Privacy', title: `Privacy | ${SEO.name}`, description: `What ${SEO.name} keeps about you, and how to delete it.`, body: `<h1>Privacy</h1>
+    <p>You can find chargers and plan trips without an account.</p>
+    <h2>Your location</h2>
+    <p>Your phone checks whether you are at a charger. Only a yes or no is sent to us. If you plan a trip from where you are, the start is rounded to about 100 m and sent to the route service, without anything about who you are. The address of the page never holds your own location.</p>
+    <h2>Quick reports</h2>
+    <p>When you say whether a charger worked, we keep your answer, the time and a random ID for your browser. There is no name attached.</p>
+    <h2>If you sign in to write reviews</h2>
+    <p>Google confirms who you are. We keep a number from Google that identifies your account, the name you choose to show, your reviews, and any reviews you report. We don’t keep your email address, and we don’t see your Google password. Your name, review, and car if you add it, are public. A sign-in lasts up to 90 days and uses one cookie, which is only for keeping you signed in.</p>
+    <h2>Deleting it</h2>
+    <p>Open any charger, scroll to the reviews and choose “Delete my account”. That removes your account and reviews straight away. If an account was blocked for abuse, we keep only the number from Google, so it can’t simply sign up again.</p>
+    <h2>Other services</h2>
+    <p>The app runs on Cloudflare. Maps come from OpenFreeMap, routes from OSRM and place search from Photon. They receive the area, trip or words needed to answer. Google is contacted only when you choose to sign in or open Google Maps.</p>${SEO.contact ? `\n    <h2>Questions</h2>\n    <p>Write to <a href="mailto:${esc(SEO.contact)}">${esc(SEO.contact)}</a>.</p>` : ''}` }
 const home = { path: '', title: SEO.title, description: SEO.description }
 const head = (p = home) => {
   const here = page + p.path
@@ -90,7 +104,7 @@ const html = (p, css) => `<!doctype html>
     ${p.body}
     <footer>
       ${directory()}
-      <p class="credit">Chargers from the <a href="https://ev.reclaim.city">EV Charge India dataset</a>, including © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), and <a href="https://openchargemap.org">Open Charge Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="/chargers.json" download>Download our merged list</a> (ODbL). Routes by OSRM, © OpenStreetMap contributors.</p>
+      <p class="credit">Chargers from the <a href="https://ev.reclaim.city">EV Charge India dataset</a>, including © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), and <a href="https://openchargemap.org">Open Charge Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="/chargers.json" download>Download our merged list</a> (ODbL). Routes by OSRM, © OpenStreetMap contributors. <a href="/privacy/">Privacy</a></p>
     </footer>
   </main>
 </body>
@@ -142,7 +156,7 @@ Sitemap: ${SEO.url}/sitemap.xml
 `,
   'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[home, ...PAGES].map(p => `  <url><loc>${page}${p.path}</loc><lastmod>${data.fetched}</lastmod></url>`).join('\n')}
+${[home, ...PAGES, PRIVACY].map(p => `  <url><loc>${page}${p.path}</loc><lastmod>${data.fetched}</lastmod></url>`).join('\n')}
 </urlset>
 `,
   'llms.txt': `# ${SEO.name}
@@ -183,7 +197,7 @@ export const seo = () => ({
   generateBundle(_, bundle = {}) {
     const css = Object.keys(bundle).filter(f => /^assets\/index-.*\.css$/.test(f))
     this.emitFile({ type: 'asset', fileName: '404.html', source: lost(css) })
-    for (const p of PAGES) this.emitFile({ type: 'asset', fileName: `${p.path}index.html`, source: html(p, css) })
+    for (const p of [...PAGES, PRIVACY]) this.emitFile({ type: 'asset', fileName: `${p.path}index.html`, source: html(p, css) })
     for (const [fileName, source] of Object.entries(files())) this.emitFile({ type: 'asset', fileName, source })
   },
 })

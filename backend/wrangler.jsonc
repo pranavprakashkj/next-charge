@@ -1,12 +1,13 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "next-charge",
-  "main": "worker/index.js",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
   "observability": { "enabled": true },
-  "vars": { "GEOAPIFY": "off" }, // "on" uses Geoapify for routes and search. It also needs: npx wrangler secret put GEOAPIFY_KEY
-  "assets": { "directory": "dist", "binding": "ASSETS" },
+  "vars": { "GEOAPIFY": "off", "GOOGLE_CLIENT_ID": "" }, // reviews and sign-in are on once GOOGLE_CLIENT_ID is filled in. It isn't a secret.
+  // GEOAPIFY "on" uses Geoapify for routes and search. It also needs: npx wrangler secret put GEOAPIFY_KEY
+  "assets": { "directory": "../frontend/dist", "binding": "ASSETS" },
   "d1_databases": [{ "binding": "DB", "database_name": "next-charge", "database_id": "a867c29d-25ee-4993-b281-fa8427af52be", "migrations_dir": "migrations" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }, { "name": "SEARCHES", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }, { "name": "ROUTES", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } }]
 }

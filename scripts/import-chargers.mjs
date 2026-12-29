@@ -4,8 +4,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { FIELDS } from '../src/chargers.js'
-import { isCar } from '../src/plugs.js'
+import { FIELDS } from '../frontend/src/chargers.js'
+import { isCar } from '../frontend/src/plugs.js'
 import { fromEci, fromOcm, merge } from './merge.mjs'
 
 const [ocmGiven, eciGiven] = process.argv.slice(2), tmp = mkdtempSync(join(tmpdir(), 'chargers-')), dir = ocmGiven ?? join(tmp, 'ocm')
@@ -23,7 +23,7 @@ try {
   const a = readdirSync(join(dir, 'data', 'IN')).filter(f => f.endsWith('.json')).map(f => fromOcm(read(join('IN', f)), ref)).filter(Boolean)
   const b = eci.map(fromEci).filter(Boolean), all = merge(a, b)
   if (all.filter(isCar).length < 8000) throw new Error(`Only ${all.length} chargers found, so the existing data was left unchanged.`)
-  writeFileSync(new URL('../public/chargers.json', import.meta.url), JSON.stringify({
+  writeFileSync(new URL('../shared/chargers.json', import.meta.url), JSON.stringify({
     licence: 'Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/',
     credit: 'EV Charge India dataset (ev.reclaim.city, ODbL), including OpenStreetMap contributors (ODbL); Open Charge Map contributors (CC BY 4.0). Entries with a known plug, merged by Next Charge.',
     fetched: new Date().toISOString().slice(0, 10), fields: FIELDS, chargers: all.map(c => FIELDS.map(f => c[f])),

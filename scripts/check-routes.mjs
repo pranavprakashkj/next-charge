@@ -1,10 +1,10 @@
 // Plans major routes across India with real roads, to show where the data has gaps.
 import { readFileSync } from 'node:fs'
-import { isCar } from '../src/plugs.js'
-import { unpack } from '../src/chargers.js'
-import { planTrip } from '../src/planner.js'
-import { find, loadTowns } from '../src/places.js'
-const chargers = unpack(JSON.parse(readFileSync(new URL('../public/chargers.json', import.meta.url)))).filter(isCar)
+import { isCar } from '../frontend/src/plugs.js'
+import { unpack } from '../frontend/src/chargers.js'
+import { planTrip } from '../frontend/src/planner.js'
+import { find, loadTowns } from '../frontend/src/places.js'
+const chargers = unpack(JSON.parse(readFileSync(new URL('../shared/chargers.json', import.meta.url)))).filter(isCar)
 const { all } = await loadTowns()
 const PAIRS = ['Bengaluru-Hyderabad', 'Bengaluru-Visakhapatnam', 'Bengaluru-Mumbai', 'Bengaluru-Delhi', 'Mumbai-Panaji', 'Mumbai-Ahmedabad', 'Delhi-Jaipur', 'Delhi-Manali', 'Delhi-Lucknow', 'Delhi-Srinagar', 'Manali-Leh', 'Jaipur-Jaisalmer', 'Ahmedabad-Dwarka', 'Nagpur-Raipur', 'Bhopal-Varanasi', 'Kolkata-Patna', 'Kolkata-Puri', 'Kolkata-Darjeeling', 'Guwahati-Shillong', 'Guwahati-Tawang']
 for (const pair of process.argv.slice(2).length ? process.argv.slice(2) : PAIRS) {

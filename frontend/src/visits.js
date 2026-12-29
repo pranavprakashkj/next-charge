@@ -1,6 +1,6 @@
 // Remembers, on this phone only, which stations the driver headed for or checked in at, so we can ask how it went.
 import { km } from './geo.js'
-import { LATE } from './summary.js'
+import { LATE } from '../../shared/summary.js'
 
 const KEY = 'ev-visits', HOUR = 36e5
 export const NEAR_KM = 0.3

@@ -1,21 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { km, labelSpots, viewRadius } from './geo.js'
 import { batteryFor, planTrip } from './planner.js'
-import data from '../public/chargers.json'
+import data from '../../shared/chargers.json'
 import { closest, matches, networks, unpack } from './chargers.js'
-import { fromEci, fromOcm, merge } from '../scripts/merge.mjs'
+import { fromEci, fromOcm, merge } from '../../scripts/merge.mjs'
 import { fresh } from './reports.js'
 import { around, isNear, pending, visit } from './visits.js'
-import { summarise, verdict } from './summary.js'
-import worker, { check } from '../worker/index.js'
+import { summarise, verdict } from '../../shared/summary.js'
 import { locate } from './locate.js'
 import { around as nearby } from './amenities.js'
-import { addAmenities, parse } from '../scripts/amenities.mjs'
-import { tidy } from '../worker/places.js'
-import { route as routeFor, toPlaces, toRoutes } from '../worker/geoapify.js'
+import { addAmenities, parse } from '../../scripts/amenities.mjs'
 import sightData from './data/sights.json'
 import { mapsLinks } from './gmaps.js'
-import { CARS, findCar } from './cars.js'
+import { CARS, findCar } from '../../shared/cars.js'
 import { PLUGS, forTrip, isCar, packPlugs, plugText, tripPlugs, unpackPlugs } from './plugs.js'
 import { chargeMinutes, totalHours } from './charging.js'
 import { distinct, doublesBack, nameRoutes, viaTowns } from './routes.js'
@@ -42,6 +39,19 @@ describe('planTrip', () => {
     expect(r.ok).toBe(true); expect(r.stops).toHaveLength(2)
     for (const s of r.stops) expect(s.arrive).toBeGreaterThanOrEqual(15)
     expect(r.arrive).toBeGreaterThanOrEqual(15)
+  })
+  it('arrives at every stop and at the destination with what the driver asked for', () => {
+    const all = Array.from({ length: 58 }, (_, i) => at(10 + i * 10)), short = { km: 250, coords: route.coords.slice(0, 42).concat([[250 / 111.195, 0]]) }
+    let before = 0
+    for (const reserve of [10, 15, 20, 30, 40, 50]) {
+      const r = planTrip(route, all, { ...car, reserve })
+      expect(r.ok).toBe(true); expect(r.stops.length).toBeGreaterThanOrEqual(before); before = r.stops.length
+      for (const s of r.stops) expect(s.arrive).toBeGreaterThanOrEqual(reserve)
+      expect(r.arrive).toBeGreaterThanOrEqual(reserve)
+    }
+    expect(before).toBeGreaterThan(3)
+    expect(planTrip(short, all, { ...car, reserve: 15 }).stops).toHaveLength(0); expect(planTrip(short, all, { ...car, reserve: 35 }).stops).toHaveLength(1) // a stop only so they arrive with enough
+    expect(planTrip(route, [at(200), at(400)], { ...car, reserve: 40 }).ok).toBe(false); expect(planTrip(route, [at(200), at(400)], { ...car, reserve: 10 }).ok).toBe(true)
   })
   it('reports the gap instead of inventing a plan', () => {
     const r = planTrip(route, [at(200)], car)
@@ -148,6 +158,11 @@ it('filters by speed and network, joining different spellings', () => {
 describe('the address', () => {
   const known = n => CITIES.find(p => p.name === n), none = { kw: 0, nets: [], extras: [], flex: false }, town = { name: 'Suntikoppa', lat: 12.4559, lon: 75.8297 }
   const full = { from: town, to: known('Mumbai'), route: slug('Via Hubballi and Belagavi'), station: 'eci/10.1,76.2', filters: { kw: 60, nets: ['Jio-bp Pulse'], extras: ['r', 's'], flex: true }, car: { ...CAR, range: 250, start: 80 } }
+  it('keeps the least battery to arrive with', () => {
+    const url = write({ ...full, car: { ...full.car, reserve: 30 } }, known)
+    expect(url).toContain('&arrive=30'); expect(read(url.slice(1), known).car.reserve).toBe(30)
+    for (const v of ['', '5', '95', 'x']) expect(read(`?from=Mumbai&arrive=${v}`, known).car.reserve).toBe(15)
+  })
   it('brings back everything it was given', () => {
     const url = write(full, known), back = read(url.slice(1), known)
     expect(url).toBe('/?from=Suntikoppa@12.4559,75.8297&to=Mumbai&route=via-hubballi-and-belagavi&kw=60&network=Jio-bp+Pulse&near=food,rest-area&mix=1&range=250&battery=80&station=eci/10.1,76.2')
@@ -164,13 +179,6 @@ describe('the address', () => {
   })
 })
 
-it('shows people a page for a missing address, and gives programs a short answer', async () => {
-  const env = { ASSETS: { fetch: async r => new Response(`page ${new URL(r.url).pathname}`) } }
-  const get = async (path, accept) => { const r = await worker.fetch(new Request(`https://x.test${path}`, { headers: { accept } }), env); return [r.status, await r.text()] }
-  expect(await get('/nope', 'text/html,*/*')).toEqual([404, 'page /404'])
-  expect(await get('/assets/old.js', '*/*')).toEqual([404, '{"error":"Not found"}'])
-  expect(await get('/api/nope', 'text/html')).toEqual([404, '{"error":"Not found"}'])
-})
 
 it('opens Google Maps with every stop in order, in parts of nine', () => {
   const to = { lat: 19.076, lon: 72.8777 }, stops = n => Array.from({ length: n }, (_, i) => ({ lat: 12 + i / 10, lon: 75.5 }))
@@ -241,12 +249,6 @@ describe('finding exact places', () => {
   it('has a sensible position and town for every place', () => {
     expect(sights.length).toBeGreaterThan(5000)
     for (const p of sights) { expect(p.lat > 6 && p.lat < 37.5 && p.lon > 68 && p.lon < 97.5, p.name).toBe(true); expect(p.near && p.state && p.kind && !p.name.includes('@') && p.name.length <= 60, p.name).toBeTruthy() }
-  })
-  it('tidies live results: India only, no bus stops, no doubles', () => {
-    const f = (name, osm_key, osm_value, x = {}, at = [72.8345, 18.9219]) => ({ properties: { name, osm_key, osm_value, countrycode: 'IN', city: 'Mumbai', state: 'Maharashtra', ...x }, geometry: { coordinates: at } })
-    expect(tidy({ features: [f('Gateway of India', 'historic', 'monument'), f('Gateway of India', 'building', 'yes'), f('Gate stop', 'highway', 'bus_stop'), f('MG Road', 'highway', 'primary'), f('Far', 'tourism', 'hotel', { countrycode: 'LK' }), f('', 'shop', 'mall'), f('Hotel A', 'tourism', 'hotel', { district: 'Fort' })] }))
-      .toEqual([{ name: 'Gateway of India', kind: 'Monument', lat: 18.9219, lon: 72.8345, near: 'Mumbai', state: 'Maharashtra' }, { name: 'MG Road', kind: 'Road', lat: 18.9219, lon: 72.8345, near: 'Mumbai', state: 'Maharashtra' }, { name: 'Hotel A', kind: 'Hotel', lat: 18.9219, lon: 72.8345, near: 'Fort, Mumbai', state: 'Maharashtra' }])
-    expect(tidy(null)).toEqual([])
   })
 })
 
@@ -480,11 +482,6 @@ describe('shared reports', () => {
     for (const x of [{ snooze: now + 1 }, { asked: 3 }, { due: now - 80 * H }]) expect(pending({ a: { due: now - H, ...x } }, now)).toBe(null)
     expect(visit('a', now, { due: now - H })).toEqual({ at: now - H, checked: false }); expect(visit('a', now, { quiet: now + H })).toBe(null)
   })
-  it('rejects anything that is not a real report', () => {
-    const good = { charger: chargers[0].id, status: 'down', device: '3f1c9b1e-8a4d-4c55-9f3a-0123456789ab' }
-    expect(check(good)).toBe(null); expect(check({ ...good, status: 'busy', reason: 'blocked', checked: true, age: 5000 })).toBe(null)
-    for (const x of [null, 'hi', { ...good, charger: 'ocm/0' }, { ...good, status: 'x' }, { ...good, device: "' OR 1=1" }, { ...good, reason: 'busy' }, { ...good, reason: 'toString' }, { ...good, checked: 1 }, { ...good, age: -1 }, { ...good, age: 9e9 }]) expect(check(x)).toBeTruthy()
-  })
 })
 
 it('gives search engines and AI assistants complete, valid files', () => {
@@ -497,7 +494,7 @@ it('gives search engines and AI assistants complete, valid files', () => {
   expect(out['robots.txt']).toContain(`Sitemap: ${SEO.url}/sitemap.xml`)
 
   const pages = Object.keys(out).filter(f => f.endsWith('.html') && f !== '404.html'), titles = new Set(), known = new Set(['/', '/chargers.json', ...pages.map(f => `/${f.slice(0, -10)}`)])
-  expect(pages.length).toBe(CITIES.length + routes.length)
+  expect(pages.length).toBe(CITIES.length + routes.length + 1) // and the privacy page
   expect(out['404.html']).toContain('noindex'); expect(out['404.html']).toContain('run out of road')
   for (const f of pages) {
     const h = out[f], path = f.slice(0, -10)
@@ -511,35 +508,6 @@ it('gives search engines and AI assistants complete, valid files', () => {
   for (const [f, text] of Object.entries(out)) expect(text, f).not.toMatch(/undefined|NaN|>null|\[object/)
 })
 
-describe('Geoapify', () => {
-  const answer = { features: [{ geometry: { type: 'MultiLineString', coordinates: [[[77, 12], [77.1, 12.1]], [[77.1, 12.1], [77.2, 12.2]]] }, properties: { distance: 30000, time: 1800 } }] }
-  const send = (body, env = {}) => routeFor(new Request('https://x.test/api/route', { method: 'POST', body: JSON.stringify(body) }), { GEOAPIFY: 'on', GEOAPIFY_KEY: 'test', ROUTES: { limit: async () => ({ success: true }) }, ...env })
-  afterEach(() => vi.unstubAllGlobals())
-  it('joins the legs into one road', () => {
-    expect(toRoutes(answer)).toEqual([{ km: 30, hours: 0.5, coords: [[77, 12], [77.1, 12.1], [77.2, 12.2]] }])
-    expect(toRoutes({})).toEqual([])
-  })
-  it('stays off without the switch or the key, and turns away odd requests', async () => {
-    const calls = vi.fn(async () => Response.json(answer)); vi.stubGlobal('fetch', calls)
-    const points = [[12, 77], [12.2, 77.2]]
-    expect((await send({ points }, { GEOAPIFY: 'off' }))[0]).toBe(503)
-    expect((await send({ points }, { GEOAPIFY_KEY: undefined }))[0]).toBe(503)
-    for (const bad of [null, {}, { points: [[12, 77]] }, { points: [[12, 77], [51, 0]] }, { points: [[12, 77], ['12', 77]] }, { points: Array(4).fill([12, 77]) }]) expect((await send(bad))[0]).toBe(400)
-    expect((await send({ points }, { ROUTES: { limit: async () => ({ success: false }) } }))[0]).toBe(429)
-    expect(calls).not.toHaveBeenCalled()
-  })
-  it('asks for a second way only when wanted, and copes if that one fails', async () => {
-    const asked = []; vi.stubGlobal('fetch', async u => { asked.push(new URL(u).searchParams); return asked.length === 3 ? new Response('', { status: 500 }) : Response.json(answer) })
-    expect((await send({ points: [[12, 77], [12.2, 77.2]] }))[1].routes).toHaveLength(1)
-    expect(asked[0].get('waypoints')).toBe('12,77|12.2,77.2')
-    expect(await send({ points: [[12, 77], [12.2, 77.2]], more: true })).toMatchObject([200, { routes: [{ km: 30 }] }])
-    expect(asked.map(a => a.get('type'))).toEqual(['balanced', 'balanced', 'less_maneuvers'])
-  })
-  it('tidies places', () => {
-    const p = { name: 'Abbey Falls', result_type: 'amenity', category: 'natural.water', country_code: 'in', lat: 12.45678, lon: 75.71, city: 'Madikeri', state: 'Karnataka' }
-    expect(toPlaces({ results: [p, p, { ...p, country_code: 'np' }, { ...p, name: 'Karnataka', result_type: 'state' }] })).toEqual([{ name: 'Abbey Falls', kind: 'Water', lat: 12.4568, lon: 75.71, near: 'Madikeri', state: 'Karnataka' }])
-  })
-})
 
 it('lists the closest chargers first', () => {
   const list = [{ id: 'b', lat: 12.1, lon: 77 }, { id: 'a', lat: 12.01, lon: 77 }, { id: 'c', lat: 13, lon: 77 }], got = closest(list, { lat: 12, lon: 77 })

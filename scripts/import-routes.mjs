@@ -1,11 +1,11 @@
 // Works out charging stops for the popular routes that have their own page. Run after refreshing chargers: npm run routes
 // Uses the public OSRM demo server at one request a second. Saves only results, not the road itself.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { isCar } from '../src/plugs.js'
-import { networkOf, unpack } from '../src/chargers.js'
-import { km, measure, project, thin } from '../src/geo.js'
-import { planTrip } from '../src/planner.js'
-import { CITIES, GETAWAYS } from '../src/places.js'
+import { isCar } from '../frontend/src/plugs.js'
+import { networkOf, unpack } from '../frontend/src/chargers.js'
+import { km, measure, project, thin } from '../frontend/src/geo.js'
+import { planTrip } from '../frontend/src/planner.js'
+import { CITIES, GETAWAYS } from '../frontend/src/places.js'
 
 const ROUTES = {
   Bengaluru: ['Mysuru', 'Chennai', 'Hyderabad', 'Panaji', 'Ooty', 'Madikeri', 'Mangaluru', 'Coimbatore', 'Kochi', 'Munnar', 'Tirupati', 'Puducherry', 'Hampi', 'Chikkamagaluru', 'Wayanad', 'Kodaikanal', 'Mumbai'],
@@ -14,7 +14,7 @@ const ROUTES = {
   Delhi: ['Jaipur', 'Agra', 'Chandigarh', 'Manali', 'Shimla', 'Rishikesh', 'Dehradun', 'Nainital', 'Lucknow', 'Amritsar', 'Udaipur', 'Mumbai'],
   Chandigarh: ['Manali', 'Shimla'], Jaipur: ['Udaipur', 'Jaisalmer'], Ahmedabad: ['Udaipur', 'Mount Abu'], Lucknow: ['Varanasi'], Kolkata: ['Puri', 'Darjeeling'], Guwahati: ['Shillong'],
 }
-const chargers = unpack(JSON.parse(readFileSync(new URL('../public/chargers.json', import.meta.url)))).filter(isCar), places = new Map([...CITIES, ...GETAWAYS].map(p => [p.name, p]))
+const chargers = unpack(JSON.parse(readFileSync(new URL('../shared/chargers.json', import.meta.url)))).filter(isCar), places = new Map([...CITIES, ...GETAWAYS].map(p => [p.name, p]))
 const out = []
 for (const [a, list] of Object.entries(ROUTES)) for (const b of list) {
   const from = places.get(a), to = places.get(b), t = Date.now()
@@ -33,5 +33,5 @@ for (const [a, list] of Object.entries(ROUTES)) for (const b of list) {
   out.push({ from: a, to: b, km: Math.round(route.km), hours: +(x.duration / 3600).toFixed(2), near: near.length, fast: near.filter(c => c.kw >= 60).length, picks, plans: { 250: plan(250), 350: plan(350) } })
   await new Promise(s => setTimeout(s, Math.max(0, 1000 - (Date.now() - t))))
 }
-writeFileSync(new URL('../src/data/routes.json', import.meta.url), JSON.stringify({ planned: new Date().toISOString().slice(0, 10), routes: out }, null, 1))
+writeFileSync(new URL('../frontend/src/data/routes.json', import.meta.url), JSON.stringify({ planned: new Date().toISOString().slice(0, 10), routes: out }, null, 1))
 console.log(out.map(r => `${r.from}-${r.to} ${r.km}km near ${r.near} | 250: ${r.plans[250].stops?.length ?? 'GAP'} | 350: ${r.plans[350].stops?.length ?? 'GAP'}`).join('\n'))
